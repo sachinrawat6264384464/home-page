@@ -1,0 +1,319 @@
+"use client";
+
+import { useInView } from "@/hooks/useInView";
+
+function WaterFiltrationIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* 3 down arrows */}
+      <path
+        d="M23 11v6m0 0-2-2m2 2 2-2M32 11v6m0 0-2-2m2 2 2-2M41 11v6m0 0-2-2m2 2 2-2"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Funnel */}
+      <path d="M21 20h22l-8 10v5l-6-2v-3l-8-10z" fill="currentColor" />
+      {/* Droplet */}
+      <path d="M32 36c2 2.4 3 4 3 5.2a3 3 0 1 1-6 0c0-1.2 1-2.8 3-5.2z" fill="currentColor" />
+      {/* Beaker with water */}
+      <path
+        d="M20 27v21a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V27"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M20 44c3-1.6 6-1.6 9 0s6 1.6 9 0 4.5-1.2 6 0v4a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3v-4z"
+        fill="currentColor"
+        opacity="0.9"
+      />
+    </svg>
+  );
+}
+
+function PumpsIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Top inlet flange */}
+      <rect x="26" y="16" width="10" height="4" rx="1" fill="currentColor" />
+      <rect x="28" y="20" width="6" height="5" fill="currentColor" />
+      {/* Pump volute + motor housing */}
+      <circle cx="29" cy="34" r="10" fill="currentColor" />
+      <rect x="33" y="24" width="15" height="20" rx="5" fill="currentColor" />
+      {/* Motor cooling ribs */}
+      <path d="M36 28h10M36 32h10M36 36h10M36 40h10" stroke="#E2762B" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Left suction pipe */}
+      <rect x="13" y="31" width="7" height="6" rx="1" fill="currentColor" />
+      <rect x="11" y="29" width="3" height="10" rx="1" fill="currentColor" />
+      {/* Base stand */}
+      <path d="M22 44h23v4H22zM19 48h29v2.5H19z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function HeatingSolutionsIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* House roof & body */}
+      <path
+        d="M12 28l18-13 18 13"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M17 26v21h19V26l-9.5-7L17 26z"
+        fill="currentColor"
+      />
+      {/* Flame inside house */}
+      <path
+        d="M27.5 31c2.8 2.8 4 5.2 4 7.6a4.5 4.5 0 1 1-9 0c0-2.1 1.3-4.1 2.8-5.4.3 1.4 1.1 2.2 2.2 2.4-.5-1.5-.3-3.1 0-4.6z"
+        fill="#E2762B"
+      />
+      {/* Digital thermostat controller */}
+      <rect
+        x="36"
+        y="25"
+        width="13"
+        height="24"
+        rx="3"
+        fill="#E2762B"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      />
+      {/* Thermometer inside controller */}
+      <path d="M42.5 30v10" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="42.5" cy="42" r="2.8" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PlumbingIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Pipe elbow */}
+      <rect x="42" y="13" width="4" height="13" rx="1" fill="currentColor" />
+      <path
+        d="M42 15H27a7 7 0 0 0-7 7v8h9v-6a2 2 0 0 1 2-2h11v-7z"
+        fill="currentColor"
+      />
+      <rect x="18" y="30" width="13" height="3.5" rx="1" fill="currentColor" />
+      {/* Water droplet */}
+      <path d="M24.5 37c2.7 3.4 4.2 5.7 4.2 7.6a4.2 4.2 0 1 1-8.4 0c0-1.9 1.5-4.2 4.2-7.6z" fill="currentColor" />
+      {/* Angled wrench */}
+      <path
+        d="M41.5 29.5a6.5 6.5 0 0 0-7.7 7.8l10.8 10.8a3 3 0 0 0 4.2-4.2L38 33.1l2.8-2.8 3.2 1.2a6.5 6.5 0 0 0-2.5-2z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function ElectricAppliancesIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Lid */}
+      <rect x="24" y="12" width="16" height="3.5" rx="1.5" fill="currentColor" />
+      <rect x="29" y="10" width="6" height="2.5" rx="1" fill="currentColor" />
+      {/* Pitcher jar + handle */}
+      <path
+        d="M20 17h24l-2.8 20H22.8L20 17z"
+        fill="currentColor"
+      />
+      <path
+        d="M43 20h3.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H42"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      {/* Pitcher vertical measurement lines */}
+      <path d="M27 21l1 12M32 21v12M37 21l-1 12" stroke="#E2762B" strokeWidth="1.7" strokeLinecap="round" />
+      {/* Base */}
+      <path d="M23 39h18l2.5 11.5h-23L23 39z" fill="currentColor" />
+      <circle cx="32" cy="44.5" r="2.6" fill="#E2762B" />
+      <rect x="22" y="51.5" width="4" height="2" rx="1" fill="currentColor" />
+      <rect x="38" y="51.5" width="4" height="2" rx="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function KitchenIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Tall fridge/pantry on left */}
+      <rect x="14" y="15" width="9" height="19" rx="1" fill="currentColor" />
+      <rect x="14" y="36" width="9" height="14" rx="1" fill="currentColor" />
+      {/* Top wall cabinets */}
+      <rect x="25" y="15" width="12" height="7" rx="1" fill="currentColor" />
+      <rect x="39" y="15" width="11" height="7" rx="1" fill="currentColor" />
+      {/* Hanging utensils */}
+      <path d="M40 24h9M42 24v4M45 24v5M48 24v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Range hood */}
+      <path d="M28 24h7l2 4H26l2-4z" fill="currentColor" />
+      {/* Lower counter & oven */}
+      <rect x="25" y="34" width="25" height="3" fill="currentColor" />
+      <rect x="25" y="38" width="12" height="12" rx="1" fill="currentColor" />
+      <rect x="27.5" y="41" width="7" height="5.5" rx="0.5" fill="#E2762B" />
+      <rect x="39" y="38" width="11" height="12" rx="1" fill="currentColor" />
+      {/* Faucet */}
+      <path d="M44 34v-4a2 2 0 0 1 4 0v1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TileAdhesiveIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      <defs>
+        <clipPath id="tile-grid-clip">
+          <rect x="16" y="16" width="32" height="32" rx="2" />
+        </clipPath>
+      </defs>
+      <rect
+        x="16"
+        y="16"
+        width="32"
+        height="32"
+        rx="2"
+        fill="currentColor"
+        opacity="0.22"
+      />
+      <g clipPath="url(#tile-grid-clip)">
+        <g transform="rotate(45 32 32)">
+          {[-16, -4, 8, 20].map((y) =>
+            [-16, -4, 8, 20].map((x) => (
+              <rect
+                key={`${x}-${y}`}
+                x={32 + x}
+                y={32 + y}
+                width="9.5"
+                height="9.5"
+                rx="0.8"
+                fill="currentColor"
+              />
+            ))
+          )}
+        </g>
+      </g>
+      <rect
+        x="15.5"
+        y="15.5"
+        width="33"
+        height="33"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="2.2"
+      />
+    </svg>
+  );
+}
+
+function ValvesIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Top valve handle */}
+      <rect x="24" y="15" width="16" height="3.5" rx="1.5" fill="currentColor" />
+      <rect x="30" y="18.5" width="4" height="7" fill="currentColor" />
+      {/* Left & right flanges */}
+      <rect x="13" y="28" width="4" height="16" rx="1" fill="currentColor" />
+      <rect x="47" y="28" width="4" height="16" rx="1" fill="currentColor" />
+      <rect x="17" y="31.5" width="30" height="9" fill="currentColor" />
+      {/* Center wheel body */}
+      <circle cx="32" cy="36" r="10.5" fill="currentColor" />
+      <circle cx="32" cy="36" r="6.5" fill="#E2762B" />
+      <circle cx="32" cy="36" r="3.2" fill="currentColor" />
+      {/* Spokes */}
+      <path d="M32 29v14M25 36h14" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+function ManholesIcon() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+      {/* Outer ring */}
+      <circle cx="32" cy="32" r="19" fill="currentColor" />
+      <circle cx="32" cy="32" r="10.5" fill="#E2762B" />
+      {/* Vertical grate slots */}
+      <rect x="24.5" y="23" width="2.6" height="18" rx="1.2" fill="currentColor" />
+      <rect x="30.7" y="22" width="2.6" height="20" rx="1.2" fill="currentColor" />
+      <rect x="36.9" y="23" width="2.6" height="18" rx="1.2" fill="currentColor" />
+      {/* Perimeter bolt holes */}
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        const bx = (32 + Math.cos(rad) * 14.8).toFixed(2);
+        const by = (32 + Math.sin(rad) * 14.8).toFixed(2);
+        return <circle key={deg} cx={bx} cy={by} r="1.5" fill="#E2762B" />;
+      })}
+    </svg>
+  );
+}
+
+interface SpaceCategory {
+  id: string;
+  label: string;
+  icon: React.ReactNode;
+}
+
+const CATEGORIES: SpaceCategory[] = [
+  { id: "filtration", label: "Water Filtration", icon: <WaterFiltrationIcon /> },
+  { id: "pumps", label: "Pumps", icon: <PumpsIcon /> },
+  { id: "heating", label: "Heating\nSolutions", icon: <HeatingSolutionsIcon /> },
+  { id: "plumbing", label: "Plumbing", icon: <PlumbingIcon /> },
+  { id: "appliances", label: "Electric\nAppliances", icon: <ElectricAppliancesIcon /> },
+  { id: "kitchen", label: "Kitchen", icon: <KitchenIcon /> },
+  { id: "adhesive", label: "Tile Adhesive\n& Chemicals", icon: <TileAdhesiveIcon /> },
+  { id: "valves", label: "Domestic &\nIndustrial Valves", icon: <ValvesIcon /> },
+  { id: "manholes", label: "Manholes &\nDrainages", icon: <ManholesIcon /> },
+];
+
+export function SpacesSection() {
+  const { ref, inView } = useInView<HTMLElement>({
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px",
+  });
+
+  return (
+    <section
+      ref={ref}
+      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] py-12 sm:py-16 md:py-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)]"
+    >
+      <div className="mx-auto max-w-[1140px]">
+        {/* Centered Single-Line Section Heading */}
+        <h2
+          className={`text-center text-[#E2762B] font-extrabold uppercase tracking-[-0.015em] leading-[1.12] text-[1.45rem] min-[375px]:text-[1.65rem] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[2.95rem] md:whitespace-nowrap mb-10 sm:mb-12 transition-all duration-700 ease-out ${
+            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
+          WHAT WE BRING TO EVERY SPACE
+        </h2>
+
+        {/* Centered Responsive Flex Rows (5 on top row, 4 centered on bottom row on desktop) */}
+        <div className="flex flex-wrap justify-center gap-x-6 sm:gap-x-8 lg:gap-x-7 xl:gap-x-10 gap-y-8 sm:gap-y-10">
+          {CATEGORIES.map((item, index) => (
+            <div
+              key={item.id}
+              style={{ transitionDelay: `${index * 60}ms` }}
+              className={`group w-[44%] min-[480px]:w-[29%] md:w-[21%] lg:w-[16%] flex flex-col items-center text-center transition-all duration-700 ease-out ${
+                inView
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
+              }`}
+            >
+              <div className="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] lg:w-[88px] lg:h-[88px] rounded-full bg-[#E2762B] text-[#FFF8F0] flex items-center justify-center shadow-[0_8px_20px_rgba(226,118,43,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(226,118,43,0.28)] [&>svg]:w-[50px] [&>svg]:h-[50px] sm:[&>svg]:w-[56px] sm:[&>svg]:h-[56px] lg:[&>svg]:w-[60px] lg:[&>svg]:h-[60px]">
+                {item.icon}
+              </div>
+
+              <span className="mt-3 whitespace-pre-line text-[#1F1F1F] font-medium leading-[1.3] text-[0.85rem] sm:text-[0.94rem]">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

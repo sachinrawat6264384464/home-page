@@ -388,3 +388,245 @@ export function CromptonLogo() {
     </svg>
   );
 }
+
+export function KingPureLogo() {
+  return (
+    <svg
+      viewBox="0 0 360 120"
+      className="w-full max-w-[235px] sm:max-w-[250px] h-auto"
+      role="img"
+      aria-label="King Pure"
+    >
+      {/* Crown above K */}
+      <path
+        d="M 54 24 L 60 12 L 69 20 L 76 10 L 83 20 L 92 12 L 98 24 Z"
+        fill="#E56A20"
+      />
+      {/* KING purple stylized wordmark */}
+      <text
+        x="16"
+        y="66"
+        fill="#39175D"
+        fontSize="44"
+        fontWeight="900"
+        letterSpacing="-1"
+        fontFamily="Georgia, Times New Roman, serif"
+      >
+        KING
+      </text>
+      {/* Pure green wordmark */}
+      <text
+        x="150"
+        y="62"
+        fill="#188C43"
+        fontSize="36"
+        fontWeight="800"
+        letterSpacing="-0.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        Pure
+      </text>
+      <text
+        x="168"
+        y="78"
+        fill="#1E1E1E"
+        fontSize="11"
+        fontWeight="700"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        King of Purity
+      </text>
+      {/* Blue droplet on right */}
+      <path
+        d="M 312 36 C 325 56 332 68 332 78 A 20 20 0 1 1 292 78 C 292 68 299 56 312 36 Z"
+        fill="#1E88E5"
+      />
+      <path
+        d="M 304 68 C 301 74 301 80 305 86"
+        stroke="#FFFFFF"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      {/* Bottom fine tagline */}
+      <text
+        x="156"
+        y="98"
+        textAnchor="middle"
+        fill="#39175D"
+        fontSize="8.5"
+        fontWeight="700"
+        letterSpacing="0.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        STAINLESS STEEL INSULATED / NON-INSULATED WATER TANKS
+      </text>
+    </svg>
+  );
+}
+
+export function HindwareLogo() {
+  return (
+    <svg
+      viewBox="0 0 340 115"
+      className="w-full max-w-[235px] sm:max-w-[250px] h-auto"
+      role="img"
+      aria-label="Hindware Home Innovation Limited"
+    >
+      <text
+        x="170"
+        y="60"
+        textAnchor="middle"
+        fill="#1A1A1A"
+        fontSize="52"
+        fontWeight="500"
+        letterSpacing="-2.4"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        hindware
+      </text>
+      <line x1="34" y1="73" x2="306" y2="73" stroke="#CCCCCC" strokeWidth="1.2" />
+      <text
+        x="170"
+        y="95"
+        textAnchor="middle"
+        fill="#333333"
+        fontSize="17"
+        fontWeight="400"
+        letterSpacing="0.4"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        home innovation limited
+      </text>
+    </svg>
+  );
+}
+
+export function AtamLogo() {
+  return (
+    <svg
+      viewBox="0 0 360 120"
+      className="w-full max-w-[240px] sm:max-w-[255px] h-auto"
+      role="img"
+      aria-label="Atam Valves, Fittings and Boiler Mountings"
+    >
+      {/* Left grey emblem badge */}
+      <rect x="22" y="18" width="76" height="60" rx="8" fill="#E3E6EA" />
+      <circle cx="60" cy="48" r="21" fill="#0B5FA5" />
+      <path
+        d="M 46 42 C 54 32 68 32 74 42 C 66 39 54 41 46 52 Z"
+        fill="#82C4F8"
+      />
+      {/* Right navy rectangle ATAM */}
+      <rect x="104" y="18" width="234" height="60" fill="#135A9E" />
+      <text
+        x="221"
+        y="61"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontSize="38"
+        fontWeight="700"
+        letterSpacing="3.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        ATAM
+      </text>
+      {/* Subtitle */}
+      <text
+        x="180"
+        y="100"
+        textAnchor="middle"
+        fill="#4A4A4A"
+        fontSize="14.5"
+        fontWeight="500"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        Valves, Fittings &amp; Boiler Mountings
+      </text>
+    </svg>
+  );
+}
+
+export function HavellsLogo() {
+  return (
+    <svg
+      viewBox="0 0 320 135"
+      className="w-full max-w-[215px] sm:max-w-[230px] h-auto"
+      role="img"
+      aria-label="Havells"
+    >
+      {/* Iconic Red H-wing mark */}
+      <g transform="translate(105, 10)" fill="#E31E24">
+        <path d="M 10 8 C 28 2 44 12 44 28 L 44 58 C 44 74 28 84 10 78 C 4 62 4 24 10 8 Z" />
+        <path d="M 100 8 C 82 2 66 12 66 28 L 66 58 C 66 74 82 84 100 78 C 106 62 106 24 100 8 Z" />
+        <rect x="34" y="34" width="42" height="18" />
+        <circle cx="55" cy="43" r="10" fill="#FFFFFF" />
+      </g>
+      {/* HAVELLS bold wordmark */}
+      <text
+        x="160"
+        y="120"
+        textAnchor="middle"
+        fill="#E31E24"
+        fontSize="37"
+        fontWeight="900"
+        letterSpacing="1.5"
+        fontFamily="Arial Black, Arial, Helvetica, sans-serif"
+      >
+        HAVELLS
+      </text>
+    </svg>
+  );
+}
+
+export function PolycabLogo() {
+  return (
+    <svg
+      viewBox="0 0 360 115"
+      className="w-full max-w-[240px] sm:max-w-[255px] h-auto"
+      role="img"
+      aria-label="Polycab Ideas Connected"
+    >
+      <text
+        x="26"
+        y="62"
+        fill="#E3261F"
+        fontSize="44"
+        fontWeight="800"
+        letterSpacing="1.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        P
+      </text>
+      {/* Multi-color segmented O */}
+      <g transform="translate(86, 44)">
+        <path d="M 0 -17 A 17 17 0 0 1 17 0 L 9 0 A 9 9 0 0 0 0 -9 Z" fill="#F2921D" />
+        <path d="M 17 0 A 17 17 0 0 1 0 17 L 0 9 A 9 9 0 0 0 9 0 Z" fill="#189AD6" />
+        <path d="M 0 17 A 17 17 0 0 1 -17 0 L -9 0 A 9 9 0 0 0 0 9 Z" fill="#6EBE44" />
+        <path d="M -17 0 A 17 17 0 0 1 0 -17 L 0 -9 A 9 9 0 0 0 -9 0 Z" fill="#E3261F" />
+      </g>
+      <text
+        x="114"
+        y="62"
+        fill="#E3261F"
+        fontSize="44"
+        fontWeight="800"
+        letterSpacing="1.5"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        LYCAB
+      </text>
+      <text
+        x="28"
+        y="90"
+        fill="#6E6E6E"
+        fontSize="16.5"
+        fontWeight="500"
+        letterSpacing="1"
+        fontFamily="Arial, Helvetica, sans-serif"
+      >
+        IDEAS. CONNECTED.
+      </text>
+    </svg>
+  );
+}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -110,6 +112,41 @@ export function HeroSection() {
   return (
     <div ref={wrapperRef} className="relative h-[235vh] w-full bg-black">
       <section className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+        {/* Top-Left Brand Logo */}
+        <Link
+          href="/"
+          aria-label="Harish Home"
+          className="absolute top-4 sm:top-6 left-4 sm:left-[4%] z-30 inline-block"
+        >
+          <Image
+            src="/harish-footer-logo.png"
+            alt="Harish — Serving You With Integrity Since '89"
+            width={236}
+            height={65}
+            priority
+            className="w-[135px] sm:w-[175px] h-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
+          />
+        </Link>
+
+        {/* Top-Right Navigation Buttons */}
+        <nav
+          aria-label="Hero navigation"
+          className="absolute top-5 sm:top-7 right-4 sm:right-[4%] z-30 flex items-center gap-2.5 sm:gap-3"
+        >
+          <Link
+            href="/about"
+            className="rounded-full bg-black/40 hover:bg-white/20 backdrop-blur-md border border-white/25 px-4 sm:px-5 py-2 text-[0.8rem] sm:text-sm font-medium tracking-wide text-white transition-all duration-300"
+          >
+            About
+          </Link>
+          <Link
+            href="/contact"
+            className="rounded-full bg-[#E2762B] hover:bg-[#cc6420] px-4 sm:px-5 py-2 text-[0.8rem] sm:text-sm font-semibold tracking-wide text-white shadow-[0_6px_20px_rgba(226,118,43,0.35)] transition-all duration-300"
+          >
+            Contact Us
+          </Link>
+        </nav>
+
         {/* Unified 1024x546 Room Canvas */}
         <svg
           viewBox="0 0 1024 546"

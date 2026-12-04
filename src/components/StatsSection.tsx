@@ -98,7 +98,7 @@ function StatDial({
           : "opacity-0 translate-y-10 scale-95"
       }`}
     >
-      <div className="relative w-[132px] h-[132px] min-[375px]:w-[154px] min-[375px]:h-[154px] sm:w-[205px] sm:h-[205px] lg:w-[224px] lg:h-[224px] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+      <div className="relative w-[116px] h-[116px] min-[375px]:w-[132px] min-[375px]:h-[132px] sm:w-[152px] sm:h-[152px] lg:w-[164px] lg:h-[164px] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
         <svg
           viewBox="0 0 220 220"
           className="absolute inset-0 w-full h-full"
@@ -115,24 +115,24 @@ function StatDial({
                 y2={tick.y2}
                 stroke={
                   settled
-                    ? "rgba(255, 255, 255, 0.5)"
+                    ? "rgba(255, 255, 255, 0.55)"
                     : isActiveTick
-                      ? "rgba(255, 255, 255, 0.85)"
-                      : "rgba(255, 255, 255, 0.18)"
+                      ? "rgba(255, 255, 255, 0.88)"
+                      : "rgba(255, 255, 255, 0.2)"
                 }
                 strokeWidth="1.25"
                 strokeLinecap="round"
-                className="transition-colors duration-300 group-hover:stroke-white/80"
+                className="transition-colors duration-300 group-hover:stroke-white/85"
               />
             );
           })}
         </svg>
 
         <div className="relative z-10 flex flex-col items-center justify-center text-center select-none">
-          <span className="tabular-nums text-white font-bold tracking-[-0.02em] leading-none text-[1.95rem] min-[375px]:text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem]">
+          <span className="tabular-nums text-white font-bold tracking-[-0.02em] leading-none text-[1.75rem] min-[375px]:text-[2rem] sm:text-[2.35rem] lg:text-[2.65rem]">
             {displayValue}
           </span>
-          <span className="mt-1 sm:mt-2 text-[0.52rem] min-[375px]:text-[0.58rem] sm:text-[0.68rem] lg:text-[0.72rem] font-semibold tracking-[0.12em] uppercase text-[#FFE6D1]">
+          <span className="mt-1 sm:mt-1.5 text-[0.5rem] min-[375px]:text-[0.54rem] sm:text-[0.62rem] lg:text-[0.66rem] font-semibold tracking-[0.12em] uppercase text-[#FFE6D1]">
             {item.label}
           </span>
         </div>
@@ -152,9 +152,9 @@ export function StatsSection() {
       id="stats"
       ref={ref}
       style={{ backgroundColor: "#E2762B" }}
-      className="relative z-30 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#E2762B] py-14 sm:py-22 md:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.14)]"
+      className="relative z-30 w-full bg-[#E2762B] py-8 sm:py-10 md:py-12 px-4 min-[375px]:px-6 sm:px-[7.3%]"
     >
-      <div className="mx-auto max-w-[1320px] grid grid-cols-2 lg:grid-cols-4 gap-4 min-[375px]:gap-6 sm:gap-10 lg:gap-6 items-center justify-items-center">
+      <div className="mx-auto max-w-[1200px] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center justify-items-center">
         {STATS.map((item, idx) => (
           <StatDial key={idx} item={item} index={idx} active={inView} />
         ))}

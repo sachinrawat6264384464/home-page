@@ -162,30 +162,29 @@ function TimelineRow({
 
   const textBlock = (
     <div
-      className={`flex flex-col items-start text-left justify-center ${
+      className={`flex flex-col items-start text-left justify-center w-full ${
         isTextLeft ? "md:pr-10 lg:pr-14" : "md:pl-10 lg:pl-14"
       }`}
     >
-      <div className="mb-3 sm:mb-4 max-w-[190px] sm:max-w-[215px]">
-        {partner.logo}
-      </div>
-      <h3 className="text-[#0D3E62] font-bold tracking-[-0.02em] text-[1.4rem] sm:text-[1.65rem] lg:text-[1.85rem] leading-tight">
-        {partner.name}
-      </h3>
-      <div className="mt-3 max-w-lg space-y-3 text-[#3B4A58] font-normal leading-[1.65] text-[0.88rem] sm:text-[0.94rem] lg:text-[0.98rem]">
-        {partner.paragraphs.map((text, idx) => (
-          <p key={idx}>{text}</p>
-        ))}
+      <div className="w-full max-w-[500px]">
+        <div className="mb-4 max-w-[205px] sm:max-w-[230px]">
+          {partner.logo}
+        </div>
+        <div className="space-y-3 text-[#3B4A58] font-normal leading-[1.65] text-[0.88rem] sm:text-[0.94rem] lg:text-[0.98rem]">
+          {partner.paragraphs.map((text, idx) => (
+            <p key={idx}>{text}</p>
+          ))}
+        </div>
       </div>
     </div>
   );
 
   const imageBlock = (
     <div
-      className={`flex items-center ${
+      className={`flex items-center w-full ${
         isTextLeft
-          ? "md:justify-start md:pl-8 lg:pl-12"
-          : "md:justify-end md:pr-8 lg:pr-12"
+          ? "md:justify-start md:pl-10 lg:pl-14"
+          : "md:justify-start md:pr-10 lg:pr-14"
       }`}
     >
       <div
@@ -193,7 +192,7 @@ function TimelineRow({
         style={
           partner.defaultBg ? { backgroundColor: partner.defaultBg } : undefined
         }
-        className={`group relative w-full max-w-[440px] ${
+        className={`group relative w-full max-w-[500px] ${
           partner.fullBleed
             ? "aspect-[11/10] p-0"
             : "h-[220px] min-[375px]:h-[250px] sm:h-[285px] lg:h-[310px] bg-white p-4 sm:p-6"
