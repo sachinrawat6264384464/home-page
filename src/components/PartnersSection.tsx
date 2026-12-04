@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useInView } from "@/hooks/useInView";
 import {
   AOSmithLogo,
@@ -12,18 +15,21 @@ import {
   SystemKanThermLogo,
 } from "./PartnerLogos";
 
-interface PartnerCardData {
+interface PartnerTimelineItem {
   id: string;
   name: string;
+  description: string;
   imageSrc: string;
   imageAlt: string;
   logo: React.ReactNode;
 }
 
-const PARTNERS: PartnerCardData[] = [
+const PARTNERS: PartnerTimelineItem[] = [
   {
     id: "astral",
     name: "Astral Pipes",
+    description:
+      "Engineered piping and underground drainage infrastructure built for leak-proof residential and commercial plumbing systems.",
     imageSrc: "/astral pipes.png",
     imageAlt: "Astral Pipes architectural plumbing showcase",
     logo: <AstralPipesLogo />,
@@ -31,6 +37,8 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "jasper",
     name: "Jasper",
+    description:
+      "End-to-end overhead water storage, drainage chambers, and rainwater harvesting solutions built for generations.",
     imageSrc: "/jasper.png",
     imageAlt: "Jasper architectural water systems showcase",
     logo: <JasperLogo />,
@@ -38,6 +46,8 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "aosmith",
     name: "AO Smith",
+    description:
+      "Energy-efficient water heaters, heat pumps, and advanced water purification systems crafted for modern homes.",
     imageSrc: "/ao smith.png",
     imageAlt: "AO Smith water heating and purification showcase",
     logo: <AOSmithLogo />,
@@ -45,6 +55,8 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "grundfos",
     name: "Grundfos",
+    description:
+      "Intelligent pressure-boosting and circulation pump systems delivering steady, quiet water flow across every floor.",
     imageSrc: "/cruntfors.png",
     imageAlt: "Grundfos pump systems architectural showcase",
     logo: <GrundfosLogo />,
@@ -52,6 +64,8 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "kantherm",
     name: "System KAN-therm",
+    description:
+      "Precision European multi-layer piping, radiant floor heating, and smart manifold distribution technology.",
     imageSrc: "/system can therm.png",
     imageAlt: "System KAN-therm radiant and piping showcase",
     logo: <SystemKanThermLogo />,
@@ -59,6 +73,8 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "aquini",
     name: "Aquini",
+    description:
+      "European-inspired sanitaryware, thermostatic rain showers, and architectural bath fittings with refined finishes.",
     imageSrc: "/auini.png",
     imageAlt: "Aquini European Excellence bathware showcase",
     logo: <AquiniLogo />,
@@ -66,69 +82,173 @@ const PARTNERS: PartnerCardData[] = [
   {
     id: "crompton",
     name: "Crompton",
+    description:
+      "Smart BLDC ceiling fans, warm architectural lighting, and dependable electrical solutions that elevate everyday spaces.",
     imageSrc: "/cropton.png",
     imageAlt: "Crompton lighting and home appliances showcase",
     logo: <CromptonLogo />,
   },
 ];
 
-function PartnerCard({
+function TimelineRow({
   partner,
   index,
-  isLastOdd,
 }: {
-  partner: PartnerCardData;
+  partner: PartnerTimelineItem;
   index: number;
-  isLastOdd: boolean;
 }) {
   const { ref, inView } = useInView<HTMLDivElement>({
-    threshold: 0.12,
-    rootMargin: "0px 0px -30px 0px",
+    threshold: 0.18,
+    rootMargin: "0px 0px -50px 0px",
   });
 
-  return (
+  // Even index (0, 2, 4, 6): Text/Logo on LEFT, Image on RIGHT
+  // Odd index (1, 3, 5): Image on LEFT, Text/Logo on RIGHT
+  const isTextLeft = index % 2 === 0;
+
+  const textBlock = (
     <div
-      ref={ref}
-      style={{ transitionDelay: `${(index % 2) * 100}ms` }}
-      className={`group relative bg-white h-[165px] min-[375px]:h-[185px] sm:h-[235px] md:h-[260px] lg:h-[276px] px-4 min-[375px]:px-5 sm:px-8 lg:px-9 flex items-center justify-between gap-2 sm:gap-4 overflow-visible transition-all duration-500 ease-out lg:cursor-pointer lg:hover:-translate-y-1 lg:hover:shadow-[0_20px_48px_rgba(13,62,98,0.09)] ${
-        isLastOdd ? "lg:col-span-2 lg:w-[calc(50%-1.25rem)] lg:mx-auto" : ""
-      } ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+      className={`flex flex-col items-start text-left justify-center ${
+        isTextLeft ? "md:pr-10 lg:pr-14" : "md:pl-10 lg:pl-14"
+      }`}
     >
-      {/* Left Side: Brand Logo */}
-      <div className="relative z-10 w-[45%] sm:w-[46%] flex items-center justify-start transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:group-hover:scale-[1.03]">
+      <div className="mb-3 sm:mb-4 max-w-[190px] sm:max-w-[215px]">
         {partner.logo}
       </div>
+      <h3 className="text-[#0D3E62] font-bold tracking-[-0.02em] text-[1.4rem] sm:text-[1.7rem] lg:text-[1.95rem] leading-tight">
+        {partner.name}
+      </h3>
+      <p className="mt-2.5 max-w-md text-[#3B4A58] font-normal leading-relaxed text-[0.9rem] sm:text-[0.98rem] lg:text-[1.02rem]">
+        {partner.description}
+      </p>
+    </div>
+  );
 
-      {/* Right Side: Always visible on mobile/tablet; hidden & pops up on desktop (lg+) hover */}
-      <div className="pointer-events-none relative w-[55%] sm:w-[54%] h-[106%] sm:h-[112%] flex items-center justify-center opacity-100 scale-100 translate-x-0 translate-y-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:opacity-0 lg:scale-75 lg:translate-x-6 lg:translate-y-4 lg:group-hover:opacity-100 lg:group-hover:scale-105 lg:group-hover:translate-x-0 lg:group-hover:translate-y-0">
-        <div className="relative w-full h-full">
+  const imageBlock = (
+    <div
+      className={`flex items-center ${
+        isTextLeft
+          ? "md:justify-start md:pl-8 lg:pl-12"
+          : "md:justify-end md:pr-8 lg:pr-12"
+      }`}
+    >
+      <div className="group relative w-full max-w-[440px] h-[220px] min-[375px]:h-[250px] sm:h-[285px] lg:h-[310px] rounded-2xl bg-white border border-[#0D3E62]/15 shadow-[0_14px_34px_rgba(13,62,98,0.08)] p-4 sm:p-6 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(13,62,98,0.14)]">
+        <div className="relative w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
           <Image
             src={partner.imageSrc}
             alt={partner.imageAlt}
             fill
-            sizes="(max-width: 640px) 48vw, (max-width: 1024px) 42vw, 28vw"
-            className="object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.14)] lg:drop-shadow-[0_16px_26px_rgba(0,0,0,0.16)]"
+            sizes="(max-width: 768px) 88vw, 42vw"
+            className="object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.12)]"
           />
         </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      ref={ref}
+      className="relative grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-0 pl-10 sm:pl-12 md:pl-0"
+    >
+      {/* Mobile Left Timeline Dot */}
+      <span
+        aria-hidden="true"
+        className={`md:hidden absolute left-[11px] sm:left-[19px] top-6 w-3.5 h-3.5 rounded-full bg-[#0D3E62] ring-4 ring-[#FFF2E2] transition-transform duration-500 ${
+          inView ? "scale-100" : "scale-0"
+        }`}
+      />
+
+      {/* Desktop Center Timeline Dot */}
+      <span
+        aria-hidden="true"
+        className={`hidden md:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-10 w-4 h-4 rounded-full bg-[#0D3E62] ring-[5px] ring-[#FFF2E2] transition-transform duration-500 ${
+          inView ? "scale-100" : "scale-0"
+        }`}
+      />
+
+      {/* Left Column */}
+      <div
+        className={`transition-all duration-700 ease-out ${
+          inView
+            ? "opacity-100 translate-x-0 translate-y-0"
+            : "opacity-0 md:-translate-x-8 translate-y-6 md:translate-y-0"
+        } ${isTextLeft ? "order-1" : "order-2 md:order-1"}`}
+      >
+        {isTextLeft ? textBlock : imageBlock}
+      </div>
+
+      {/* Right Column */}
+      <div
+        className={`transition-all duration-700 delay-150 ease-out ${
+          inView
+            ? "opacity-100 translate-x-0 translate-y-0"
+            : "opacity-0 md:translate-x-8 translate-y-6 md:translate-y-0"
+        } ${isTextLeft ? "order-2" : "order-1 md:order-2"}`}
+      >
+        {isTextLeft ? imageBlock : textBlock}
       </div>
     </div>
   );
 }
 
 export function PartnersSection() {
-  const hasOddTail = PARTNERS.length % 2 === 1;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const progressLineRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        progressLineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 65%",
+            end: "bottom 75%",
+            scrub: 0.6,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="w-full bg-[#FFF2E2] py-14 sm:py-20 md:py-24 lg:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%]">
-      <div className="mx-auto max-w-[1320px] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
-        {PARTNERS.map((partner, index) => (
-          <PartnerCard
-            key={partner.id}
-            partner={partner}
-            index={index}
-            isLastOdd={hasOddTail && index === PARTNERS.length - 1}
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-[#FFF2E2] py-16 sm:py-24 md:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%] overflow-x-clip"
+    >
+      <div className="relative mx-auto max-w-[1200px]">
+        {/* Mobile Left Vertical Timeline Track */}
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute left-[17px] sm:left-[25px] top-4 bottom-4 w-[2px] bg-[#0D3E62]/20"
+        />
+
+        {/* Desktop Center Vertical Timeline Track (base + animated progress fill) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[2px] bg-[#0D3E62]/20"
+        >
+          <div
+            ref={progressLineRef}
+            className="w-full h-full bg-[#0D3E62] origin-top"
+            style={{ transform: "scaleY(0)" }}
           />
-        ))}
+        </div>
+
+        {/* Alternating Timeline Rows */}
+        <div className="relative flex flex-col gap-14 sm:gap-20 md:gap-24">
+          {PARTNERS.map((partner, index) => (
+            <TimelineRow key={partner.id} partner={partner} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   );

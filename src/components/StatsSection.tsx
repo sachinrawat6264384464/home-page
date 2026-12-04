@@ -132,7 +132,7 @@ function StatDial({
           <span className="tabular-nums text-white font-bold tracking-[-0.02em] leading-none text-[1.95rem] min-[375px]:text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem]">
             {displayValue}
           </span>
-          <span className="mt-1 sm:mt-2 text-[0.52rem] min-[375px]:text-[0.58rem] sm:text-[0.68rem] lg:text-[0.72rem] font-semibold tracking-[0.12em] uppercase text-[#9ABBD1]">
+          <span className="mt-1 sm:mt-2 text-[0.52rem] min-[375px]:text-[0.58rem] sm:text-[0.68rem] lg:text-[0.72rem] font-semibold tracking-[0.12em] uppercase text-[#FFE6D1]">
             {item.label}
           </span>
         </div>
@@ -151,7 +151,8 @@ export function StatsSection() {
     <section
       id="stats"
       ref={ref}
-      className="relative z-30 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#0D3E62] py-14 sm:py-22 md:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.14)]"
+      style={{ backgroundColor: "#E2762B" }}
+      className="relative z-30 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#E2762B] py-14 sm:py-22 md:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.14)]"
     >
       <div className="mx-auto max-w-[1320px] grid grid-cols-2 lg:grid-cols-4 gap-4 min-[375px]:gap-6 sm:gap-10 lg:gap-6 items-center justify-items-center">
         {STATS.map((item, idx) => (

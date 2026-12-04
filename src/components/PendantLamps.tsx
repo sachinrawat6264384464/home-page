@@ -32,6 +32,10 @@ interface LampConfig {
 
 export type LampVariant = "dark" | "lit";
 
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
 /**
  * Projects a 3D point onto 2D SVG coordinates with subtle perspective.
  */
@@ -57,9 +61,9 @@ function projectPoint(
   const perspective = 680 / (680 - z2 * scale);
 
   return {
-    x: cx + x1 * scale * perspective,
-    y: topY + y2 * scale * perspective,
-    z: z2,
+    x: round2(cx + x1 * scale * perspective),
+    y: round2(topY + y2 * scale * perspective),
+    z: round2(z2),
   };
 }
 
@@ -159,32 +163,35 @@ function SinglePendantLamp({
   const { allEdges, backEdges, frontEdges } = buildLampGeometry(config);
 
   const isLit = variant === "lit";
-  const strokeBase = (isLit ? 2.9 : 3.8) * scale;
-  const socketWidth = 28 * scale;
-  const socketHeight = 48 * scale;
-  const socketTopY = topY + 6 * scale;
-  const bulbTopY = socketTopY + socketHeight - 2 * scale;
-  const bulbBottomY = topY + 194 * scale;
-  const bulbCenterY = (bulbTopY + bulbBottomY) / 2 + 12 * scale;
-  const bulbHalfW = 36 * scale;
+  const strokeBase = round2((isLit ? 2.9 : 3.8) * scale);
+  const shadowStroke = round2(strokeBase * 1.4);
+  const backStroke = round2(strokeBase * 0.92);
+  const frontRimStroke = round2(strokeBase * 1.05);
+  const socketWidth = round2(28 * scale);
+  const socketHeight = round2(48 * scale);
+  const socketTopY = round2(topY + 6 * scale);
+  const bulbTopY = round2(socketTopY + socketHeight - 2 * scale);
+  const bulbBottomY = round2(topY + 194 * scale);
+  const bulbCenterY = round2((bulbTopY + bulbBottomY) / 2 + 12 * scale);
+  const bulbHalfW = round2(36 * scale);
 
   const uid = `${variant}-${id}`;
 
   const bulbPath = `
-    M ${cx - 10 * scale} ${bulbTopY}
-    L ${cx + 10 * scale} ${bulbTopY}
-    C ${cx + 12 * scale} ${bulbTopY + 26 * scale},
-      ${cx + bulbHalfW} ${bulbTopY + 56 * scale},
-      ${cx + bulbHalfW} ${bulbTopY + 92 * scale}
-    C ${cx + bulbHalfW} ${bulbBottomY - 10 * scale},
-      ${cx + 22 * scale} ${bulbBottomY},
+    M ${round2(cx - 10 * scale)} ${bulbTopY}
+    L ${round2(cx + 10 * scale)} ${bulbTopY}
+    C ${round2(cx + 12 * scale)} ${round2(bulbTopY + 26 * scale)},
+      ${round2(cx + bulbHalfW)} ${round2(bulbTopY + 56 * scale)},
+      ${round2(cx + bulbHalfW)} ${round2(bulbTopY + 92 * scale)}
+    C ${round2(cx + bulbHalfW)} ${round2(bulbBottomY - 10 * scale)},
+      ${round2(cx + 22 * scale)} ${bulbBottomY},
       ${cx} ${bulbBottomY}
-    C ${cx - 22 * scale} ${bulbBottomY},
-      ${cx - bulbHalfW} ${bulbBottomY - 10 * scale},
-      ${cx - bulbHalfW} ${bulbTopY + 92 * scale}
-    C ${cx - bulbHalfW} ${bulbTopY + 56 * scale},
-      ${cx - 12 * scale} ${bulbTopY + 26 * scale},
-      ${cx - 10 * scale} ${bulbTopY}
+    C ${round2(cx - 22 * scale)} ${bulbBottomY},
+      ${round2(cx - bulbHalfW)} ${round2(bulbBottomY - 10 * scale)},
+      ${round2(cx - bulbHalfW)} ${round2(bulbTopY + 92 * scale)}
+    C ${round2(cx - bulbHalfW)} ${round2(bulbTopY + 56 * scale)},
+      ${round2(cx - 12 * scale)} ${round2(bulbTopY + 26 * scale)},
+      ${round2(cx - 10 * scale)} ${bulbTopY}
     Z
   `;
 
@@ -249,11 +256,11 @@ function SinglePendantLamp({
             </radialGradient>
 
             <filter id={`wall-shadow-${uid}`} x="-40%" y="-20%" width="180%" height="140%">
-              <feGaussianBlur stdDeviation={7 * scale} />
+              <feGaussianBlur stdDeviation={round2(7 * scale)} />
             </filter>
 
             <filter id={`filament-glow-${uid}`} x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation={4 * scale} />
+              <feGaussianBlur stdDeviation={round2(4 * scale)} />
             </filter>
           </>
         ) : (
@@ -271,11 +278,11 @@ function SinglePendantLamp({
           <circle
             cx={cx}
             cy={bulbCenterY}
-            r={165 * scale}
+            r={round2(165 * scale)}
             fill={`url(#bulb-bloom-${uid})`}
           />
           <g
-            transform={`translate(${-34 * scale}, ${14 * scale})`}
+            transform={`translate(${round2(-34 * scale)}, ${round2(14 * scale)})`}
             filter={`url(#wall-shadow-${uid})`}
             opacity="0.16"
             strokeLinecap="round"
@@ -289,7 +296,7 @@ function SinglePendantLamp({
                 x2={edge.b.x}
                 y2={edge.b.y}
                 stroke="#6e4b32"
-                strokeWidth={strokeBase * 1.4}
+                strokeWidth={shadowStroke}
               />
             ))}
           </g>
@@ -298,10 +305,10 @@ function SinglePendantLamp({
 
       {/* Vertical Hanging Cord */}
       <rect
-        x={cx - (isLit ? 1.5 : 1.6) * scale}
+        x={round2(cx - (isLit ? 1.5 : 1.6) * scale)}
         y={cordTopY}
-        width={(isLit ? 3.0 : 3.2) * scale}
-        height={topY - cordTopY + 10 * scale}
+        width={round2((isLit ? 3.0 : 3.2) * scale)}
+        height={round2(topY - cordTopY + 10 * scale)}
         fill={`url(#cord-grad-${uid})`}
       />
 
@@ -315,7 +322,7 @@ function SinglePendantLamp({
             x2={edge.b.x}
             y2={edge.b.y}
             stroke={isLit ? "#261e19" : "#191919"}
-            strokeWidth={strokeBase * 0.92}
+            strokeWidth={backStroke}
           />
         ))}
       </g>
@@ -323,31 +330,31 @@ function SinglePendantLamp({
       {/* Lamp Socket */}
       <g>
         <rect
-          x={cx - socketWidth * 0.54}
+          x={round2(cx - socketWidth * 0.54)}
           y={socketTopY}
-          width={socketWidth * 1.08}
-          height={8 * scale}
-          rx={2 * scale}
+          width={round2(socketWidth * 1.08)}
+          height={round2(8 * scale)}
+          rx={round2(2 * scale)}
           fill={isLit ? "#161311" : "#1b1b1b"}
           stroke={isLit ? "#2c241e" : "#2c2c2c"}
-          strokeWidth={1 * scale}
+          strokeWidth={round2(1 * scale)}
         />
         <rect
-          x={cx - socketWidth * 0.5}
-          y={socketTopY + 7 * scale}
+          x={round2(cx - socketWidth * 0.5)}
+          y={round2(socketTopY + 7 * scale)}
           width={socketWidth}
-          height={socketHeight - 13 * scale}
+          height={round2(socketHeight - 13 * scale)}
           fill={isLit ? `url(#copper-socket-${uid})` : "#121212"}
           stroke={isLit ? "#61311b" : "#272727"}
-          strokeWidth={1.1 * scale}
+          strokeWidth={round2(1.1 * scale)}
         />
         {[-0.34, -0.2, -0.06, 0.08, 0.22, 0.36].map((offset, idx) => (
           <line
             key={`flute-${idx}`}
-            x1={cx + offset * socketWidth}
-            y1={socketTopY + 9 * scale}
-            x2={cx + offset * socketWidth}
-            y2={socketTopY + socketHeight - 8 * scale}
+            x1={round2(cx + offset * socketWidth)}
+            y1={round2(socketTopY + 9 * scale)}
+            x2={round2(cx + offset * socketWidth)}
+            y2={round2(socketTopY + socketHeight - 8 * scale)}
             stroke={
               isLit
                 ? idx >= 3
@@ -357,18 +364,18 @@ function SinglePendantLamp({
                   ? "#343434"
                   : "#222222"
             }
-            strokeWidth={1.2 * scale}
+            strokeWidth={round2(1.2 * scale)}
           />
         ))}
         <rect
-          x={cx - socketWidth * 0.48}
-          y={socketTopY + socketHeight - 7 * scale}
-          width={socketWidth * 0.96}
-          height={7 * scale}
-          rx={1.5 * scale}
+          x={round2(cx - socketWidth * 0.48)}
+          y={round2(socketTopY + socketHeight - 7 * scale)}
+          width={round2(socketWidth * 0.96)}
+          height={round2(7 * scale)}
+          rx={round2(1.5 * scale)}
           fill={isLit ? "#8e4a2b" : "#181818"}
           stroke={isLit ? "#4c2412" : "#2a2a2a"}
-          strokeWidth={1 * scale}
+          strokeWidth={round2(1 * scale)}
         />
       </g>
 
@@ -378,7 +385,7 @@ function SinglePendantLamp({
           <circle
             cx={cx}
             cy={bulbCenterY}
-            r={58 * scale}
+            r={round2(58 * scale)}
             fill="#fff8dc"
             opacity="0.7"
             filter={`url(#filament-glow-${uid})`}
@@ -389,20 +396,20 @@ function SinglePendantLamp({
           d={bulbPath}
           fill={`url(#bulb-glass-${uid})`}
           stroke={isLit ? "#ffefc8" : "#282828"}
-          strokeWidth={(isLit ? 1.4 : 1.6) * scale}
+          strokeWidth={round2((isLit ? 1.4 : 1.6) * scale)}
         />
 
         {!isLit && (
           <path
             d={`
-              M ${cx + bulbHalfW * 0.72} ${bulbTopY + 62 * scale}
-              C ${cx + bulbHalfW * 0.94} ${bulbTopY + 80 * scale},
-                ${cx + bulbHalfW * 0.92} ${bulbBottomY - 22 * scale},
-                ${cx + 16 * scale} ${bulbBottomY - 5 * scale}
+              M ${round2(cx + bulbHalfW * 0.72)} ${round2(bulbTopY + 62 * scale)}
+              C ${round2(cx + bulbHalfW * 0.94)} ${round2(bulbTopY + 80 * scale)},
+                ${round2(cx + bulbHalfW * 0.92)} ${round2(bulbBottomY - 22 * scale)},
+                ${round2(cx + 16 * scale)} ${round2(bulbBottomY - 5 * scale)}
             `}
             fill="none"
             stroke="#3a3a3a"
-            strokeWidth={1.1 * scale}
+            strokeWidth={round2(1.1 * scale)}
             strokeLinecap="round"
             opacity="0.7"
           />
@@ -410,22 +417,22 @@ function SinglePendantLamp({
 
         <line
           x1={cx}
-          y1={bulbTopY + 4 * scale}
+          y1={round2(bulbTopY + 4 * scale)}
           x2={cx}
-          y2={bulbTopY + 38 * scale}
+          y2={round2(bulbTopY + 38 * scale)}
           stroke={isLit ? "#ffd99a" : "#232323"}
-          strokeWidth={1.5 * scale}
+          strokeWidth={round2(1.5 * scale)}
         />
         <path
           d={`
-            M ${cx - 5 * scale} ${bulbTopY + 38 * scale}
-            L ${cx - 8 * scale} ${bulbTopY + 86 * scale}
-            Q ${cx} ${bulbTopY + 96 * scale} ${cx + 8 * scale} ${bulbTopY + 86 * scale}
-            L ${cx + 5 * scale} ${bulbTopY + 38 * scale}
+            M ${round2(cx - 5 * scale)} ${round2(bulbTopY + 38 * scale)}
+            L ${round2(cx - 8 * scale)} ${round2(bulbTopY + 86 * scale)}
+            Q ${cx} ${round2(bulbTopY + 96 * scale)} ${round2(cx + 8 * scale)} ${round2(bulbTopY + 86 * scale)}
+            L ${round2(cx + 5 * scale)} ${round2(bulbTopY + 38 * scale)}
           `}
           fill="none"
           stroke={isLit ? "#ffffff" : "#272727"}
-          strokeWidth={(isLit ? 2 : 1.1) * scale}
+          strokeWidth={round2((isLit ? 2 : 1.1) * scale)}
           strokeLinecap="round"
         />
       </g>
@@ -446,7 +453,7 @@ function SinglePendantLamp({
                   ? "#171412"
                   : "#232323"
             }
-            strokeWidth={edge.isRightRim ? strokeBase * 1.05 : strokeBase}
+            strokeWidth={edge.isRightRim ? frontRimStroke : strokeBase}
           />
         ))}
       </g>

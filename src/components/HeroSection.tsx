@@ -3,19 +3,48 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { PendantLamps } from "./PendantLamps";
+
+interface ConeLightSource {
+  id: string;
+  cx: number;
+  cy: number;
+  spreadX: number;
+  dropY: number;
+  delayOffset: number;
+}
+
+// Exact pixel-measured coordinates on the 1024x546 living room photo
+const CONE_LIGHTS: ConeLightSource[] = [
+  // Ceiling fan LED ring
+  { id: "fan", cx: 526, cy: 105, spreadX: 420, dropY: 460, delayOffset: 0 },
+  // 3 Track spotlights (soft downward beams merging seamlessly)
+  { id: "track1", cx: 400, cy: 187, spreadX: 250, dropY: 390, delayOffset: 0.02 },
+  { id: "track2", cx: 475, cy: 186, spreadX: 250, dropY: 390, delayOffset: 0.03 },
+  { id: "track3", cx: 556, cy: 187, spreadX: 250, dropY: 390, delayOffset: 0.04 },
+  // 3 Cylinder pendant lights (downward beams from bottom rims at y=265)
+  { id: "pend1", cx: 621, cy: 265, spreadX: 220, dropY: 330, delayOffset: 0.03 },
+  { id: "pend2", cx: 657, cy: 265, spreadX: 220, dropY: 330, delayOffset: 0.04 },
+  { id: "pend3", cx: 693, cy: 265, spreadX: 220, dropY: 330, delayOffset: 0.05 },
+  // Ceiling recessed downlights & kitchen shelf cove
+  { id: "spotL", cx: 145, cy: 24, spreadX: 290, dropY: 460, delayOffset: 0.04 },
+  { id: "spotML", cx: 253, cy: 101, spreadX: 270, dropY: 440, delayOffset: 0.05 },
+  { id: "spotMR", cx: 813, cy: 101, spreadX: 270, dropY: 440, delayOffset: 0.05 },
+  { id: "spotR", cx: 914, cy: 24, spreadX: 290, dropY: 460, delayOffset: 0.06 },
+  { id: "shelf", cx: 911, cy: 237, spreadX: 260, dropY: 340, delayOffset: 0.06 },
+];
 
 export function HeroSection() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const darkHeroTextRef = useRef<HTMLDivElement | null>(null);
-  const darknessSvgRef = useRef<SVGSVGElement | null>(null);
-  const upperCutoutRef = useRef<SVGCircleElement | null>(null);
-  const lowerCutoutRef = useRef<SVGCircleElement | null>(null);
-  const litLampsRef = useRef<HTMLDivElement | null>(null);
+  const darkRoomImgRef = useRef<SVGImageElement | null>(null);
+  const coneRefs = useRef<(SVGGElement | null)[]>([]);
+  const globeRef = useRef<SVGCircleElement | null>(null);
+  const tvGlowRef = useRef<SVGEllipseElement | null>(null);
+  const ceilingCoveRef = useRef<SVGEllipseElement | null>(null);
+  const ambientFillRef = useRef<SVGRectElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const litHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const litSubtitleRef = useRef<HTMLParagraphElement | null>(null);
-  const playBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -26,74 +55,85 @@ export function HeroSection() {
           trigger: wrapperRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.8,
+          scrub: 1.45,
         },
       });
 
-      // Stage 1: Initial Hero dark-mode text fades out smoothly as scrolling starts
+      // Stage 1: Initial Hero dark-mode text fades out smoothly
       tl.fromTo(
         darkHeroTextRef.current,
         { opacity: 1, y: 0 },
-        { opacity: 0, y: -18, duration: 0.28, ease: "power2.inOut" },
+        { opacity: 0, y: -18, duration: 0.25, ease: "power2.inOut" },
         0.04
       );
 
-      // Stage 2: Lamps turn ON right in place over the dark silhouettes
+      // Stage 2: Ultra-soft downward light beams pour from each fixture and merge into one another
+      coneRefs.current.forEach((cone, idx) => {
+        if (!cone) return;
+        const src = CONE_LIGHTS[idx];
+        tl.fromTo(
+          cone,
+          { opacity: 0, scale: 0.14, svgOrigin: `${src.cx} ${src.cy}` },
+          { opacity: 1, scale: 2.15, duration: 0.72, ease: "power1.inOut" },
+          0.05 + src.delayOffset
+        );
+      });
+
+      // Globe floor lamp, TV wall cove, & upper ceiling cove bounce glow
       tl.fromTo(
-        litLampsRef.current,
+        globeRef.current,
+        { attr: { r: 20 }, opacity: 0 },
+        { attr: { r: 340 }, opacity: 1, duration: 0.65, ease: "power1.inOut" },
+        0.08
+      );
+
+      tl.fromTo(
+        tvGlowRef.current,
+        { opacity: 0, scale: 0.35, svgOrigin: "180 280" },
+        { opacity: 1, scale: 2.4, duration: 0.65, ease: "power1.inOut" },
+        0.1
+      );
+
+      tl.fromTo(
+        ceilingCoveRef.current,
+        { opacity: 0, scale: 0.4, svgOrigin: "526 110" },
+        { opacity: 1, scale: 2.2, duration: 0.6, ease: "power1.inOut" },
+        0.16
+      );
+
+      // Stage 2B: Seamless room-wide warm ambient bounce merges all light pools together
+      tl.fromTo(
+        ambientFillRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.24, ease: "power2.out" },
-        0.06
+        { opacity: 1, duration: 0.48, ease: "power1.inOut" },
+        0.38
       );
 
-      // Stage 3: Light expands radially from both lamps across the entire Hero room
-      tl.fromTo(
-        upperCutoutRef.current,
-        { attr: { r: 0 } },
-        { attr: { r: 1750 }, duration: 0.68, ease: "power2.out" },
-        0.12
-      );
-
-      tl.fromTo(
-        lowerCutoutRef.current,
-        { attr: { r: 0 } },
-        { attr: { r: 1750 }, duration: 0.68, ease: "power2.out" },
-        0.14
-      );
-
-      // Clear darkness curtain cleanly once light fills the room
       tl.to(
-        darknessSvgRef.current,
-        { opacity: 0, duration: 0.2, ease: "power1.out" },
-        0.64
+        darkRoomImgRef.current,
+        { opacity: 0, duration: 0.36, ease: "power1.inOut" },
+        0.54
       );
 
-      // Stage 4: Crompton top bar, illuminated left copy, and play button reveal with the light
+      // Stage 3: Crompton top bar and lit copy reveal cleanly as room fills with light
       tl.fromTo(
         headerRef.current,
         { opacity: 0, y: -10 },
-        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
-        0.34
-      );
-
-      tl.fromTo(
-        litHeadingRef.current,
-        { opacity: 0, y: 18 },
         { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
         0.38
       );
 
       tl.fromTo(
-        litSubtitleRef.current,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+        litHeadingRef.current,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" },
         0.44
       );
 
       tl.fromTo(
-        playBtnRef.current,
-        { opacity: 0, scale: 0.82 },
-        { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.3)" },
+        litSubtitleRef.current,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
         0.5
       );
     }, wrapperRef);
@@ -101,109 +141,140 @@ export function HeroSection() {
     return () => ctx.revert();
   }, []);
 
-  const handleScrollToStats = () => {
-    document.getElementById("stats")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <div ref={wrapperRef} className="relative h-[195vh] w-full bg-black">
+    <div ref={wrapperRef} className="relative h-[235vh] w-full bg-black">
       <section className="sticky top-0 h-screen w-full overflow-hidden flex items-center bg-black">
-        {/* Lit Room Walls (hidden behind the SVG darkness curtain until lamps turn ON) */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {/* Left Warm Wall & Bulb Reflections */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: [
-                "radial-gradient(circle at 64.5% 66%, rgba(255, 245, 224, 0.72) 0%, rgba(255, 223, 180, 0.32) 28%, rgba(255, 223, 180, 0) 58%)",
-                "radial-gradient(circle at 75% 38%, rgba(255, 242, 218, 0.68) 0%, rgba(255, 220, 178, 0.28) 28%, rgba(255, 220, 178, 0) 56%)",
-                "linear-gradient(106deg, #bfa691 0%, #cfb6a0 26%, #dfc8b3 52%, #ecd6bf 72%, #d8c2ae 83.5%, #e9cfb6 100%)",
-              ].join(", "),
-            }}
-          />
-
-          {/* Right Perpendicular Room Wall & Corner Seam */}
-          <div
-            className="hidden md:block absolute top-0 bottom-0 right-0 left-[83.5%]"
-            style={{
-              backgroundImage: [
-                "radial-gradient(ellipse at 85% 52%, rgba(255, 249, 236, 0.8) 0%, rgba(255, 232, 202, 0.35) 42%, rgba(242, 204, 168, 0) 78%)",
-                "linear-gradient(175deg, #f3d7bd 0%, #f9dec2 44%, #f4cfa9 74%, #e2bc9a 100%)",
-              ].join(", "),
-            }}
-          />
-          <div
-            className="hidden md:block absolute top-0 bottom-0 left-[calc(83.5%-28px)] w-[28px]"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(128, 96, 72, 0) 0%, rgba(110, 80, 58, 0.14) 78%, rgba(92, 65, 45, 0.22) 100%)",
-            }}
-          />
-        </div>
-
-        {/* SVG Darkness Curtain: starts pitch black at scroll=0 and opens radially from both lamps */}
+        {/* Unified 1024x546 Room Canvas */}
         <svg
-          ref={darknessSvgRef}
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="none"
+          viewBox="0 0 1024 546"
+          preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
           <defs>
-            <radialGradient id="lamp-light-cutout" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#000000" stopOpacity="1" />
-              <stop offset="30%" stopColor="#000000" stopOpacity="0.96" />
-              <stop offset="60%" stopColor="#000000" stopOpacity="0.65" />
-              <stop offset="84%" stopColor="#000000" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            <linearGradient id="cone-vertical-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="45%" stopColor="#ffffff" stopOpacity="0.82" />
+              <stop offset="80%" stopColor="#ffffff" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            </linearGradient>
+
+            <radialGradient id="soft-ambient-pool" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="35%" stopColor="#ffffff" stopOpacity="0.82" />
+              <stop offset="70%" stopColor="#ffffff" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
             </radialGradient>
 
-            <mask id="room-darkness-mask">
-              <rect x="0" y="0" width="1000" height="1000" fill="#ffffff" />
-              <circle
-                ref={upperCutoutRef}
-                cx="750"
-                cy="360"
-                r="0"
-                fill="url(#lamp-light-cutout)"
+            <filter id="cone-beam-blur" x="-80%" y="-60%" width="260%" height="240%">
+              <feGaussianBlur stdDeviation="38" />
+            </filter>
+
+            <filter id="cove-soft-blur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="46" />
+            </filter>
+
+            <mask id="hero-room-light-mask">
+              <rect x="0" y="0" width="1024" height="546" fill="#000000" />
+
+              {/* Softly feathered downward light cones (no sharp emitter dots) */}
+              {CONE_LIGHTS.map((src, idx) => {
+                const halfSpread = src.spreadX;
+                const bottomY = src.cy + src.dropY;
+                const apexHalf = 18;
+                return (
+                  <g
+                    key={`cone-${src.id}`}
+                    ref={(el) => {
+                      coneRefs.current[idx] = el;
+                    }}
+                    opacity={0}
+                  >
+                    <path
+                      d={`M ${src.cx - apexHalf} ${src.cy - 6} L ${src.cx + apexHalf} ${src.cy - 6} L ${src.cx + halfSpread} ${bottomY} Q ${src.cx} ${bottomY + 55} ${src.cx - halfSpread} ${bottomY} Z`}
+                      fill="url(#cone-vertical-fade)"
+                      filter="url(#cone-beam-blur)"
+                    />
+                  </g>
+                );
+              })}
+
+              {/* Ceiling cove & upper ambient glow so ceiling blends naturally */}
+              <ellipse
+                ref={ceilingCoveRef}
+                cx={526}
+                cy={110}
+                rx={380}
+                ry={125}
+                fill="url(#soft-ambient-pool)"
+                filter="url(#cove-soft-blur)"
+                opacity={0}
               />
+
+              {/* Globe floor lamp spherical light */}
               <circle
-                ref={lowerCutoutRef}
-                cx="645"
-                cy="640"
-                r="0"
-                fill="url(#lamp-light-cutout)"
+                ref={globeRef}
+                cx={339}
+                cy={327}
+                r="20"
+                fill="url(#soft-ambient-pool)"
+                opacity={0}
+              />
+
+              {/* TV & left slatted wall cove glow */}
+              <ellipse
+                ref={tvGlowRef}
+                cx={180}
+                cy={280}
+                rx={135}
+                ry={175}
+                fill="url(#soft-ambient-pool)"
+                filter="url(#cove-soft-blur)"
+                opacity={0}
+              />
+
+              {/* Seamless room-wide ambient bounce fill */}
+              <rect
+                ref={ambientFillRef}
+                x="0"
+                y="0"
+                width="1024"
+                height="546"
+                fill="#ffffff"
+                opacity={0}
               />
             </mask>
           </defs>
 
-          <rect
+          <image
+            ref={darkRoomImgRef}
+            href="/hero-dark.jpg"
             x="0"
             y="0"
-            width="1000"
-            height="1000"
-            fill="#000000"
-            mask="url(#room-darkness-mask)"
+            width="1024"
+            height="546"
+          />
+
+          <image
+            href="/hero-lit.jpg"
+            x="0"
+            y="0"
+            width="1024"
+            height="546"
+            mask="url(#hero-room-light-mask)"
           />
         </svg>
 
-        {/* Base Unlit Dark Pendant Lamps (visible immediately at scroll=0) */}
-        <div className="animate-hero-lamp pointer-events-none absolute inset-0">
-          <PendantLamps variant="dark" />
-        </div>
-
-        {/* Lit Pendant Lamps (copper sockets, glowing bulbs, wall shadows fade on in place) */}
+        {/* Subtle Left Readability Gradient Scrim */}
         <div
-          ref={litLampsRef}
-          className="pointer-events-none absolute inset-0 opacity-0"
-        >
-          <PendantLamps variant="lit" />
-        </div>
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"
+        />
 
         {/* Top Navigation Header (reveals as the room lights up) */}
         <header
           ref={headerRef}
-          className="opacity-0 absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 min-[375px]:px-6 sm:px-[7.3%] pt-5 sm:pt-8 md:pt-9"
+          className="opacity-0 absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 min-[375px]:px-6 sm:px-[7.3%] pt-5 sm:pt-8 md:pt-9 pb-8 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
         >
           <button
             type="button"
@@ -216,12 +287,12 @@ export function HeroSection() {
           </button>
 
           <div className="absolute left-1/2 -translate-x-1/2 select-none">
-            <span className="text-white font-extrabold tracking-[-0.03em] text-[1.2rem] min-[375px]:text-[1.4rem] sm:text-[1.9rem] md:text-[2.25rem] leading-none">
+            <span className="text-white font-extrabold tracking-[-0.03em] text-[1.2rem] min-[375px]:text-[1.4rem] sm:text-[1.9rem] md:text-[2.25rem] leading-none drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
               Crompton
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]">
             <a
               href="#contact"
               aria-label="WhatsApp"
@@ -267,17 +338,17 @@ export function HeroSection() {
         {/* Initial Dark Hero Text (Illuminate. Inspire. Elevate.) */}
         <div
           ref={darkHeroTextRef}
-          className="relative z-10 w-full px-5 min-[375px]:px-7 sm:px-12 md:px-0 md:pl-[10%] lg:pl-[16.2%] pt-[34vh] sm:pt-[38vh] md:pt-[17vh] pb-12 md:pb-0"
+          className="relative z-10 w-full px-5 min-[375px]:px-7 sm:px-12 md:px-0 md:pl-[10%] lg:pl-[14%] pt-20 sm:pt-12 md:pt-[10vh] pb-12 md:pb-0"
         >
           <div className="max-w-2xl">
-            <h1 className="animate-hero-fade-up hero-glow text-white font-bold tracking-[-0.025em] leading-[1.06] text-[2.3rem] min-[375px]:text-[2.65rem] sm:text-[3.75rem] md:text-[clamp(3.2rem,5.6vw,6.25rem)]">
+            <h1 className="animate-hero-fade-up hero-glow text-white font-bold tracking-[-0.025em] leading-[1.06] text-[2.3rem] min-[375px]:text-[2.65rem] sm:text-[3.75rem] md:text-[clamp(3.2rem,5.6vw,6rem)]">
               <span className="block">Illuminate.</span>
               <span className="block">Inspire.</span>
               <span className="block">Elevate.</span>
             </h1>
 
             <p
-              className="animate-hero-fade-up mt-5 sm:mt-7 md:mt-[clamp(1.6rem,2.4vw,2.35rem)] text-[#EDEDED] font-normal tracking-[-0.005em] leading-[1.42] text-[0.8rem] min-[375px]:text-[0.9rem] sm:text-[1.05rem] md:text-[clamp(0.95rem,1.32vw,1.35rem)]"
+              className="animate-hero-fade-up mt-5 sm:mt-7 md:mt-[clamp(1.6rem,2.4vw,2.35rem)] text-[#F2F2F2] font-normal tracking-[-0.005em] leading-[1.42] text-[0.8rem] min-[375px]:text-[0.9rem] sm:text-[1.05rem] md:text-[clamp(0.95rem,1.32vw,1.35rem)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
               style={{ animationDelay: "180ms" }}
             >
               Loreum ipsum sit amet
@@ -289,13 +360,13 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Illuminated Room Text (Lorem ipsum sit amit elevate — reveals once lights turn ON) */}
+        {/* Illuminated Room Text (reveals smoothly once lights turn ON) */}
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center">
-          <div className="w-full px-5 min-[375px]:px-7 sm:px-12 md:px-0 md:pl-[10%] lg:pl-[16.2%] pt-[34vh] sm:pt-[40vh] md:pt-[15vh] pb-24 md:pb-12">
+          <div className="w-full px-5 min-[375px]:px-7 sm:px-12 md:px-0 md:pl-[10%] lg:pl-[14%] pt-20 sm:pt-12 md:pt-[10vh] pb-20 md:pb-12">
             <div className="max-w-2xl">
               <h2
                 ref={litHeadingRef}
-                className="opacity-0 text-[#090909] font-bold tracking-[-0.025em] leading-[1.06] text-[2.15rem] min-[375px]:text-[2.5rem] sm:text-[3.4rem] md:text-[clamp(2.5rem,4.5vw,5.1rem)]"
+                className="opacity-0 text-white font-bold tracking-[-0.025em] leading-[1.06] text-[2.15rem] min-[375px]:text-[2.5rem] sm:text-[3.4rem] md:text-[clamp(2.5rem,4.5vw,5rem)] drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
               >
                 <span className="block">Lorem ipsum</span>
                 <span className="block">sit amit elevate</span>
@@ -303,7 +374,7 @@ export function HeroSection() {
 
               <p
                 ref={litSubtitleRef}
-                className="opacity-0 mt-5 sm:mt-7 md:mt-[clamp(1.5rem,2.2vw,2.2rem)] text-[#141414] font-normal tracking-[-0.005em] leading-[1.42] text-[0.8rem] min-[375px]:text-[0.9rem] sm:text-[1.05rem] md:text-[clamp(0.95rem,1.32vw,1.35rem)]"
+                className="opacity-0 mt-5 sm:mt-7 md:mt-[clamp(1.5rem,2.2vw,2.2rem)] text-white/95 font-normal tracking-[-0.005em] leading-[1.42] text-[0.8rem] min-[375px]:text-[0.9rem] sm:text-[1.05rem] md:text-[clamp(0.95rem,1.32vw,1.35rem)] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]"
               >
                 Loreum ipsum sit amet
                 <br />
@@ -314,23 +385,6 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-
-        {/* Bottom-center Circular Play / Scroll Button */}
-        <button
-          ref={playBtnRef}
-          type="button"
-          onClick={handleScrollToStats}
-          aria-label="Scroll to product stats"
-          className="opacity-0 group absolute bottom-[5.5%] sm:bottom-[7.5%] md:bottom-[8.5%] left-1/2 -translate-x-1/2 z-20 w-[62px] h-[62px] sm:w-[82px] sm:h-[82px] md:w-[92px] md:h-[92px] rounded-full border-[1.5px] border-white/90 flex items-center justify-center transition-transform duration-300 hover:scale-105 hover:bg-white/10 cursor-pointer"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="w-4 h-4 sm:w-5 sm:h-5 text-[#133248] translate-x-[1px] -rotate-12 transition-transform duration-300 group-hover:scale-110"
-            fill="currentColor"
-          >
-            <path d="M6.5 4.2 19.2 12 6.5 19.8 9.2 12 6.5 4.2Z" />
-          </svg>
-        </button>
       </section>
     </div>
   );
