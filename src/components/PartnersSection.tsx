@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -18,8 +18,13 @@ import {
 interface PartnerTimelineItem {
   id: string;
   name: string;
-  description: string;
+  paragraphs: string[];
   imageSrc: string;
+  hoverImageSrc?: string;
+  defaultBg?: string;
+  hoverBg?: string;
+  defaultPaddingClass?: string;
+  fullBleed?: boolean;
   imageAlt: string;
   logo: React.ReactNode;
 }
@@ -27,64 +32,113 @@ interface PartnerTimelineItem {
 const PARTNERS: PartnerTimelineItem[] = [
   {
     id: "astral",
-    name: "Astral Pipes",
-    description:
-      "Engineered piping and underground drainage infrastructure built for leak-proof residential and commercial plumbing systems.",
-    imageSrc: "/astral pipes.png",
-    imageAlt: "Astral Pipes architectural plumbing showcase",
+    name: "ASTRAL PIPES",
+    paragraphs: [
+      "Astral Pipes is a leading Indian manufacturer of plumbing and drainage solutions, specializing in high-quality plastic pipes and fittings since 1996. The company offers a diverse range of durable products, including PVC, CPVC, and SWR pipes for water supply and drainage applications.",
+      "Committed to quality and innovation, Astral utilizes advanced manufacturing techniques and eco-friendly materials. With a strong presence in India and exports to over 80 countries, Astral Pipes is recognized as a trusted name in the plumbing industry.",
+    ],
+    imageSrc: "/astral-bw.jpg",
+    hoverImageSrc: "/astral-color.jpg",
+    defaultBg: "#383838",
+    hoverBg: "#7E2F34",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
+    imageAlt: "Astral Pipes architectural plumbing and drainage showcase",
     logo: <AstralPipesLogo />,
   },
   {
     id: "jasper",
-    name: "Jasper",
-    description:
-      "End-to-end overhead water storage, drainage chambers, and rainwater harvesting solutions built for generations.",
-    imageSrc: "/jasper.png",
+    name: "JASPER",
+    paragraphs: [
+      "Founded in 2017, Jasper swiftly emerged as a leader in Central India, renowned for its high-quality manhole covers. Now expanding into tile adhesives, water filtration, and electric water geysers, the brand remains committed to innovation, durability, and customer satisfaction.",
+      "With integrity and trust at its core, Jasper is shaping infrastructure solutions while building lasting relationships across key regions. Its relentless focus on quality and excellence drives continuous growth and diversification.",
+    ],
+    imageSrc: "/jasper-bw.jpg",
+    hoverImageSrc: "/jasper-color.jpg",
+    defaultBg: "#282828",
+    hoverBg: "#D37A42",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "Jasper architectural water systems showcase",
     logo: <JasperLogo />,
   },
   {
     id: "aosmith",
-    name: "AO Smith",
-    description:
-      "Energy-efficient water heaters, heat pumps, and advanced water purification systems crafted for modern homes.",
-    imageSrc: "/ao smith.png",
+    name: "A. O. SMITH",
+    paragraphs: [
+      "A. O. Smith India, a subsidiary of A. O. Smith Corporation, has established a strong reputation since 1995 for high-quality water heaters and purifiers tailored for Indian consumers. Utilizing advanced technology, the company offers energy-efficient electric and gas water heaters, along with water purifiers for safe drinking water.",
+      "Committed to sustainability and customer satisfaction, A. O. Smith emphasizes research and development. With a modern manufacturing facility in Pune and a wide distribution network, its innovative solutions are accessible nationwide.",
+    ],
+    imageSrc: "/aosmith-bw.jpg",
+    hoverImageSrc: "/aosmith-color.jpg",
+    defaultBg: "#282828",
+    hoverBg: "#6B282F",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "AO Smith water heating and purification showcase",
     logo: <AOSmithLogo />,
   },
   {
     id: "grundfos",
-    name: "Grundfos",
-    description:
-      "Intelligent pressure-boosting and circulation pump systems delivering steady, quiet water flow across every floor.",
-    imageSrc: "/cruntfors.png",
+    name: "GRUNDFOS",
+    paragraphs: [
+      "Grundfos is a global leader in advanced pump solutions and water technology, offering reliable and energy-efficient systems for residential, commercial and industrial applications. Its solutions support everything from everyday water supply and pressure boosting to wastewater management and water treatment.",
+      "With a strong focus on innovation, intelligent controls and long-term performance, Grundfos helps improve water movement and management across modern buildings and infrastructure. Through its range of pumping solutions, the brand brings efficiency, reliability and smarter water management to every project.",
+    ],
+    imageSrc: "/grundfos-bw.png",
+    hoverImageSrc: "/grundfos-color.jpg",
+    defaultBg: "#232323",
+    hoverBg: "#C20000",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "Grundfos pump systems architectural showcase",
     logo: <GrundfosLogo />,
   },
   {
     id: "kantherm",
-    name: "System KAN-therm",
-    description:
-      "Precision European multi-layer piping, radiant floor heating, and smart manifold distribution technology.",
-    imageSrc: "/system can therm.png",
+    name: "KAN-THERM",
+    paragraphs: [
+      "KAN-therm is an international provider of advanced piping and installation systems, offering reliable solutions for water supply, heating, cooling and fire protection. Its product range combines modern materials, precision engineering and efficient installation technologies for residential, commercial and industrial projects.",
+      "From press-fit piping systems and stainless steel manifolds to underfloor heating and intelligent temperature controls, KAN-therm delivers solutions designed for durability, safety and long-term performance. Its integrated systems help create efficient, comfortable and dependable building environments.",
+    ],
+    imageSrc: "/kantherm-bw.png",
+    hoverImageSrc: "/kantherm-color.jpg",
+    defaultBg: "#222222",
+    hoverBg: "#5D242B",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "System KAN-therm radiant and piping showcase",
     logo: <SystemKanThermLogo />,
   },
   {
     id: "aquini",
-    name: "Aquini",
-    description:
-      "European-inspired sanitaryware, thermostatic rain showers, and architectural bath fittings with refined finishes.",
-    imageSrc: "/auini.png",
+    name: "AQUINI",
+    paragraphs: [
+      "Founded in 1989, Aqua Plumbings specializes in high-quality faucets, showers, and bathroom accessories, emphasizing design and customer service. Their luxury range, Aquini, merges art and elegance, offering a diverse selection of products designed in Italy that reflect international quality standards.",
+      "With styles from classic to modern, Aquini captures the latest trends while ensuring innovation and durability, making it a preferred choice for discerning buyers seeking a sophisticated bathroom experience.",
+    ],
+    imageSrc: "/aquini-bw.jpg",
+    hoverImageSrc: "/aquini-color.jpg",
+    defaultBg: "#252525",
+    hoverBg: "#8E432C",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "Aquini European Excellence bathware showcase",
     logo: <AquiniLogo />,
   },
   {
     id: "crompton",
-    name: "Crompton",
-    description:
-      "Smart BLDC ceiling fans, warm architectural lighting, and dependable electrical solutions that elevate everyday spaces.",
-    imageSrc: "/cropton.png",
+    name: "CROMPTON",
+    paragraphs: [
+      "Crompton Greaves Consumer Electricals Limited, commonly known as Crompton, is a leading Indian company specializing in consumer electrical products since 1937. It offers a wide range of items, including fans, lighting solutions, pumps, and small appliances, with a strong focus on quality, innovation, and customer satisfaction.",
+      "Crompton emphasizes research and development to create energy-efficient products and reduce environmental impact. Its robust distribution network serves millions of customers across India, solidifying its reputation as a trusted brand in the consumer electricals sector.",
+    ],
+    imageSrc: "/crompton-bw.jpg",
+    hoverImageSrc: "/crompton-color.jpg",
+    defaultBg: "#242424",
+    hoverBg: "#843437",
+    defaultPaddingClass: "p-4 sm:p-6",
+    fullBleed: true,
     imageAlt: "Crompton lighting and home appliances showcase",
     logo: <CromptonLogo />,
   },
@@ -101,10 +155,10 @@ function TimelineRow({
     threshold: 0.18,
     rootMargin: "0px 0px -50px 0px",
   });
+  const [isActive, setIsActive] = useState(false);
 
-  // Even index (0, 2, 4, 6): Text/Logo on LEFT, Image on RIGHT
-  // Odd index (1, 3, 5): Image on LEFT, Text/Logo on RIGHT
   const isTextLeft = index % 2 === 0;
+  const hasSwap = Boolean(partner.hoverImageSrc);
 
   const textBlock = (
     <div
@@ -115,12 +169,14 @@ function TimelineRow({
       <div className="mb-3 sm:mb-4 max-w-[190px] sm:max-w-[215px]">
         {partner.logo}
       </div>
-      <h3 className="text-[#0D3E62] font-bold tracking-[-0.02em] text-[1.4rem] sm:text-[1.7rem] lg:text-[1.95rem] leading-tight">
+      <h3 className="text-[#0D3E62] font-bold tracking-[-0.02em] text-[1.4rem] sm:text-[1.65rem] lg:text-[1.85rem] leading-tight">
         {partner.name}
       </h3>
-      <p className="mt-2.5 max-w-md text-[#3B4A58] font-normal leading-relaxed text-[0.9rem] sm:text-[0.98rem] lg:text-[1.02rem]">
-        {partner.description}
-      </p>
+      <div className="mt-3 max-w-lg space-y-3 text-[#3B4A58] font-normal leading-[1.65] text-[0.88rem] sm:text-[0.94rem] lg:text-[0.98rem]">
+        {partner.paragraphs.map((text, idx) => (
+          <p key={idx}>{text}</p>
+        ))}
+      </div>
     </div>
   );
 
@@ -132,16 +188,70 @@ function TimelineRow({
           : "md:justify-end md:pr-8 lg:pr-12"
       }`}
     >
-      <div className="group relative w-full max-w-[440px] h-[220px] min-[375px]:h-[250px] sm:h-[285px] lg:h-[310px] rounded-2xl bg-white border border-[#0D3E62]/15 shadow-[0_14px_34px_rgba(13,62,98,0.08)] p-4 sm:p-6 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(13,62,98,0.14)]">
-        <div className="relative w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
-          <Image
-            src={partner.imageSrc}
-            alt={partner.imageAlt}
-            fill
-            sizes="(max-width: 768px) 88vw, 42vw"
-            className="object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.12)]"
-          />
+      <div
+        onClick={hasSwap ? () => setIsActive((prev) => !prev) : undefined}
+        style={
+          partner.defaultBg ? { backgroundColor: partner.defaultBg } : undefined
+        }
+        className={`group relative w-full max-w-[440px] ${
+          partner.fullBleed
+            ? "aspect-[11/10] p-0"
+            : "h-[220px] min-[375px]:h-[250px] sm:h-[285px] lg:h-[310px] bg-white p-4 sm:p-6"
+        } rounded-2xl border border-[#0D3E62]/15 shadow-[0_14px_34px_rgba(13,62,98,0.08)] overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(13,62,98,0.16)] ${
+          hasSwap ? "cursor-pointer" : ""
+        }`}
+      >
+        {/* Default Image (B&W for swap cards, or standard product showcase) */}
+        <div
+          style={
+            partner.defaultBg ? { backgroundColor: partner.defaultBg } : undefined
+          }
+          className={`relative w-full h-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            partner.defaultPaddingClass ?? ""
+          } ${
+            hasSwap
+              ? isActive
+                ? "opacity-0"
+                : "opacity-100 group-hover:opacity-0"
+              : "group-hover:scale-105"
+          }`}
+        >
+          <div className="relative w-full h-full">
+            <Image
+              src={partner.imageSrc}
+              alt={partner.imageAlt}
+              fill
+              sizes="(max-width: 768px) 88vw, 42vw"
+              className={
+                partner.fullBleed
+                  ? "object-contain object-center"
+                  : "object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.12)]"
+              }
+            />
+          </div>
         </div>
+
+        {/* Hover / Active Illuminated Color Image */}
+        {partner.hoverImageSrc && (
+          <div
+            style={
+              partner.hoverBg ? { backgroundColor: partner.hoverBg } : undefined
+            }
+            className={`pointer-events-none absolute inset-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isActive
+                ? "opacity-100 scale-[1.02]"
+                : "opacity-0 scale-100 group-hover:opacity-100 group-hover:scale-[1.02]"
+            }`}
+          >
+            <Image
+              src={partner.hoverImageSrc}
+              alt={`${partner.name} illuminated view`}
+              fill
+              sizes="(max-width: 768px) 88vw, 42vw"
+              className="object-contain object-center"
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -195,6 +305,10 @@ function TimelineRow({
 export function PartnersSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const progressLineRef = useRef<HTMLDivElement | null>(null);
+  const { ref: headingRef, inView: headingInView } = useInView<HTMLDivElement>({
+    threshold: 0.2,
+    rootMargin: "0px 0px -30px 0px",
+  });
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -222,8 +336,25 @@ export function PartnersSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#FFF2E2] py-16 sm:py-24 md:py-28 px-4 min-[375px]:px-6 sm:px-[7.3%] overflow-x-clip"
+      className="relative w-full bg-[#FFF2E2] pt-10 sm:pt-12 md:pt-14 pb-16 sm:pb-24 md:pb-28 px-4 min-[375px]:px-6 sm:px-[7.3%] overflow-x-clip"
     >
+      {/* Section Headline */}
+      <div
+        ref={headingRef}
+        className={`mx-auto max-w-[1200px] text-center mb-12 sm:mb-16 md:mb-20 transition-all duration-700 ease-out ${
+          headingInView
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-6"
+        }`}
+      >
+        <h2 className="font-extrabold uppercase tracking-[0.05em] sm:tracking-[0.06em] leading-[1.25] text-[1.2rem] min-[375px]:text-[1.35rem] sm:text-[1.8rem] md:text-[clamp(1.65rem,2.5vw,2.55rem)]">
+          <span className="block text-[#0D3E62]">
+            THE ESSENCE OF THE WORLD&apos;S FINEST,
+          </span>
+          <span className="block text-[#E2762B] mt-1">BROUGHT HOME</span>
+        </h2>
+      </div>
+
       <div className="relative mx-auto max-w-[1200px]">
         {/* Mobile Left Vertical Timeline Track */}
         <div
