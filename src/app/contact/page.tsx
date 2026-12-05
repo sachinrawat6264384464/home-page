@@ -11,18 +11,56 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: "",
-    });
+    setIsSubmitting(true);
+    setErrorMessage("");
+    setSuccessMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setErrorMessage(
+          data.error || "Unable to send your message. Please try again."
+        );
+        return;
+      }
+
+      setSuccessMessage(
+        data.message ||
+          "Thank you! Your inquiry has been submitted successfully. A confirmation email has been sent to you, and our team will contact you shortly."
+      );
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+    } catch {
+      setErrorMessage(
+        "Network error while sending your message. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -63,10 +101,21 @@ export default function ContactPage() {
               Send Us a Message
             </h2>
 
-            {submitted && (
-              <div className="mb-3 rounded-xl bg-[#E2762B]/10 border border-[#E2762B]/30 px-4 py-2.5 text-xs sm:text-sm text-[#9C4710] font-medium">
-                Thank you! Your message has been received. Our team will contact
-                you soon.
+            {successMessage && (
+              <div
+                role="status"
+                className="mb-3 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs sm:text-sm text-emerald-900 font-medium"
+              >
+                {successMessage}
+              </div>
+            )}
+
+            {errorMessage && (
+              <div
+                role="alert"
+                className="mb-3 rounded-xl bg-red-50 border border-red-200 px-4 py-2.5 text-xs sm:text-sm text-red-800 font-medium"
+              >
+                {errorMessage}
               </div>
             )}
 
@@ -176,9 +225,10 @@ export default function ContactPage() {
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#E2762B] hover:bg-[#cc6420] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[0_10px_24px_rgba(226,118,43,0.28)] transition-all duration-300 cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full rounded-xl bg-[#E2762B] hover:bg-[#cc6420] disabled:opacity-60 disabled:cursor-not-allowed px-6 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-[0_10px_24px_rgba(226,118,43,0.28)] transition-all duration-300 cursor-pointer"
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>
