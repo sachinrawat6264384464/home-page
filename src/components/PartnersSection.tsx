@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useInView } from "@/hooks/useInView";
+import { TypewriterParagraphs } from "./TypewriterParagraphs";
 import {
   AOSmithLogo,
   AquiniLogo,
@@ -171,9 +172,13 @@ function TimelineRow({
           {partner.logo}
         </div>
         <div className="space-y-3 text-[#3B4A58] font-normal leading-[1.65] text-[0.88rem] sm:text-[0.94rem] lg:text-[0.98rem]">
-          {partner.paragraphs.map((text, idx) => (
-            <p key={idx}>{text}</p>
-          ))}
+          <TypewriterParagraphs
+            paragraphs={partner.paragraphs}
+            active={inView}
+            startDelay={320}
+            totalDurationMs={3000}
+            className="space-y-3"
+          />
         </div>
       </div>
     </div>
@@ -278,10 +283,10 @@ function TimelineRow({
 
       {/* Left Column */}
       <div
-        className={`transition-all duration-700 ease-out ${
+        className={`transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           inView
             ? "opacity-100 translate-x-0 translate-y-0"
-            : "opacity-0 md:-translate-x-8 translate-y-6 md:translate-y-0"
+            : "opacity-0 -translate-x-8 sm:-translate-x-12"
         } ${isTextLeft ? "order-1" : "order-2 md:order-1"}`}
       >
         {isTextLeft ? textBlock : imageBlock}
@@ -289,10 +294,10 @@ function TimelineRow({
 
       {/* Right Column */}
       <div
-        className={`transition-all duration-700 delay-150 ease-out ${
+        className={`transition-all duration-[850ms] delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           inView
             ? "opacity-100 translate-x-0 translate-y-0"
-            : "opacity-0 md:translate-x-8 translate-y-6 md:translate-y-0"
+            : "opacity-0 translate-x-8 sm:translate-x-12"
         } ${isTextLeft ? "order-2" : "order-1 md:order-2"}`}
       >
         {isTextLeft ? imageBlock : textBlock}
@@ -340,10 +345,10 @@ export function PartnersSection() {
       {/* Section Headline */}
       <div
         ref={headingRef}
-        className={`mx-auto max-w-[1200px] text-center mb-12 sm:mb-16 md:mb-20 transition-all duration-700 ease-out ${
+        className={`mx-auto max-w-[1200px] text-center mb-12 sm:mb-16 md:mb-20 transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
           headingInView
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-6"
+            ? "opacity-100 translate-y-0 scale-100"
+            : "opacity-0 translate-y-7 scale-[0.97]"
         }`}
       >
         <h2 className="font-extrabold uppercase tracking-[0.05em] sm:tracking-[0.06em] leading-[1.25] text-[1.2rem] min-[375px]:text-[1.35rem] sm:text-[1.8rem] md:text-[clamp(1.65rem,2.5vw,2.55rem)]">

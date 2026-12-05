@@ -379,13 +379,15 @@ export function EssenceFeaturesSection() {
     <section
       ref={ref}
       style={{ backgroundColor: "#E2762B" }}
-      className="w-full bg-[#E2762B] text-white py-16 sm:py-22 md:py-28 px-6 sm:px-[7.3%]"
+      className="w-full bg-[#E2762B] text-white py-16 sm:py-22 md:py-28 px-6 sm:px-[7.3%] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1240px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-        {/* Section Heading */}
+        {/* Section Heading — enters from left */}
         <div
-          className={`lg:col-span-5 lg:sticky lg:top-28 transition-all duration-700 ease-out ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          className={`lg:col-span-5 lg:sticky lg:top-28 transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            inView
+              ? "opacity-100 translate-x-0"
+              : "opacity-0 -translate-x-10 sm:-translate-x-12"
           }`}
         >
           <h2 className="text-white font-extrabold uppercase tracking-[-0.02em] leading-[1.04] text-[2.4rem] min-[375px]:text-[2.75rem] sm:text-[3.4rem] lg:text-[3.75rem]">
@@ -395,31 +397,38 @@ export function EssenceFeaturesSection() {
           </h2>
         </div>
 
-        {/* 2-Column x 3-Row Feature Grid */}
+        {/* 2-Column x 3-Row Feature Grid — left col from center, right col from right */}
         <div className="lg:col-span-7 grid grid-cols-1 min-[480px]:grid-cols-2 gap-x-10 gap-y-12 sm:gap-y-14">
-          {FEATURES.map((feature, index) => (
-            <div
-              key={feature.id}
-              style={{ transitionDelay: `${index * 90}ms` }}
-              className={`group flex flex-col items-start transition-all duration-700 ease-out ${
-                inView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-7"
-              }`}
-            >
-              <div className="text-white mb-4 transition-transform duration-300 ease-out group-hover:scale-110">
-                {feature.icon}
+          {FEATURES.map((feature, index) => {
+            const revealFrom =
+              index % 2 === 1
+                ? "translate-x-10 sm:translate-x-12"
+                : "translate-y-8 scale-[0.97]";
+
+            return (
+              <div
+                key={feature.id}
+                style={{ transitionDelay: `${index * 95}ms` }}
+                className={`group flex flex-col items-start transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  inView
+                    ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+                    : `opacity-0 ${revealFrom}`
+                }`}
+              >
+                <div className="text-white mb-4 transition-transform duration-300 ease-out group-hover:scale-110">
+                  {feature.icon}
+                </div>
+
+                <h3 className="text-white font-extrabold uppercase tracking-[0.015em] leading-snug text-[0.98rem] sm:text-[1.05rem]">
+                  {feature.title}
+                </h3>
+
+                <p className="mt-2.5 text-[#FFF2E6]/95 font-normal leading-[1.58] text-[0.92rem] sm:text-[0.98rem] max-w-[300px]">
+                  {feature.description}
+                </p>
               </div>
-
-              <h3 className="text-white font-extrabold uppercase tracking-[0.015em] leading-snug text-[0.98rem] sm:text-[1.05rem]">
-                {feature.title}
-              </h3>
-
-              <p className="mt-2.5 text-[#FFF2E6]/95 font-normal leading-[1.58] text-[0.92rem] sm:text-[0.98rem] max-w-[300px]">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

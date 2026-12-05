@@ -1,5 +1,6 @@
 "use client";
 
+import { useInView } from "@/hooks/useInView";
 import {
   AOSmithLogo,
   AquiniLogo,
@@ -74,8 +75,16 @@ function MarqueeRow({
 }
 
 export function LogoMarqueeSection() {
+  const { ref, inView } = useInView<HTMLElement>({
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px",
+  });
+
   return (
-    <section className="relative w-full bg-[#FFF2E2] py-14 sm:py-20 md:py-24 overflow-hidden">
+    <section
+      ref={ref}
+      className="relative w-full bg-[#FFF2E2] py-14 sm:py-20 md:py-24 overflow-hidden"
+    >
       {/* Subtle Left & Right Cream Edge Fades */}
       <div
         aria-hidden="true"
@@ -87,11 +96,24 @@ export function LogoMarqueeSection() {
       />
 
       <div className="flex flex-col gap-5 sm:gap-7">
-        {/* Row 1: 6 logos moving Left -> Right */}
-        <MarqueeRow items={ROW_ONE_LOGOS} direction="right" />
+        {/* Row 1: 6 logos moving Left -> Right (enters from left) */}
+        <div
+          className={`transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"
+          }`}
+        >
+          <MarqueeRow items={ROW_ONE_LOGOS} direction="right" />
+        </div>
 
-        {/* Row 2: 6 logos moving Right -> Left */}
-        <MarqueeRow items={ROW_TWO_LOGOS} direction="left" />
+        {/* Row 2: 6 logos moving Right -> Left (enters from right) */}
+        <div
+          style={{ transitionDelay: "120ms" }}
+          className={`transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"
+          }`}
+        >
+          <MarqueeRow items={ROW_TWO_LOGOS} direction="left" />
+        </div>
       </div>
     </section>
   );

@@ -89,13 +89,20 @@ function StatDial({
   const litTicks = Math.floor(progress * TICK_COUNT);
   const settled = progress >= 1;
 
+  const revealFrom =
+    index === 0
+      ? "-translate-x-10 sm:-translate-x-12"
+      : index === 3
+        ? "translate-x-10 sm:translate-x-12"
+        : "translate-y-10 scale-90";
+
   return (
     <div
       style={{ transitionDelay: `${index * 110}ms` }}
-      className={`group relative flex items-center justify-center transition-all duration-700 ease-out ${
+      className={`group relative flex items-center justify-center transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         active
-          ? "opacity-100 translate-y-0 scale-100"
-          : "opacity-0 translate-y-10 scale-95"
+          ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+          : `opacity-0 ${revealFrom}`
       }`}
     >
       <div className="relative w-[116px] h-[116px] min-[375px]:w-[132px] min-[375px]:h-[132px] sm:w-[152px] sm:h-[152px] lg:w-[164px] lg:h-[164px] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -152,7 +159,7 @@ export function StatsSection() {
       id="stats"
       ref={ref}
       style={{ backgroundColor: "#E2762B" }}
-      className="relative z-30 w-full bg-[#E2762B] py-8 sm:py-10 md:py-12 px-4 min-[375px]:px-6 sm:px-[7.3%]"
+      className="relative z-30 w-full bg-[#E2762B] py-8 sm:py-10 md:py-12 px-4 min-[375px]:px-6 sm:px-[7.3%] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1200px] grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center justify-items-center">
         {STATS.map((item, idx) => (

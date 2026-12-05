@@ -279,13 +279,15 @@ export function SpacesSection() {
   return (
     <section
       ref={ref}
-      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] py-12 sm:py-16 md:py-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)]"
+      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] py-12 sm:py-16 md:py-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)] overflow-x-clip"
     >
       <div className="mx-auto max-w-[1140px]">
         {/* Centered Single-Line Section Heading */}
         <h2
-          className={`text-center text-[#E2762B] font-extrabold uppercase tracking-[-0.015em] leading-[1.12] text-[1.45rem] min-[375px]:text-[1.65rem] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[2.95rem] md:whitespace-nowrap mb-10 sm:mb-12 transition-all duration-700 ease-out ${
-            inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          className={`text-center text-[#E2762B] font-extrabold uppercase tracking-[-0.015em] leading-[1.12] text-[1.45rem] min-[375px]:text-[1.65rem] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[2.95rem] md:whitespace-nowrap mb-10 sm:mb-12 transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            inView
+              ? "opacity-100 translate-y-0 scale-100"
+              : "opacity-0 translate-y-6 scale-[0.97]"
           }`}
         >
           WHAT WE BRING TO EVERY SPACE
@@ -293,25 +295,34 @@ export function SpacesSection() {
 
         {/* Centered Responsive Flex Rows (5 on top row, 4 centered on bottom row on desktop) */}
         <div className="flex flex-wrap justify-center gap-x-6 sm:gap-x-8 lg:gap-x-7 xl:gap-x-10 gap-y-8 sm:gap-y-10">
-          {CATEGORIES.map((item, index) => (
-            <div
-              key={item.id}
-              style={{ transitionDelay: `${index * 60}ms` }}
-              className={`group w-[44%] min-[480px]:w-[29%] md:w-[21%] lg:w-[16%] flex flex-col items-center text-center transition-all duration-700 ease-out ${
-                inView
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6"
-              }`}
-            >
-              <div className="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] lg:w-[88px] lg:h-[88px] rounded-full bg-[#E2762B] text-[#FFF8F0] flex items-center justify-center shadow-[0_8px_20px_rgba(226,118,43,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(226,118,43,0.28)] [&>svg]:w-[50px] [&>svg]:h-[50px] sm:[&>svg]:w-[56px] sm:[&>svg]:h-[56px] lg:[&>svg]:w-[60px] lg:[&>svg]:h-[60px]">
-                {item.icon}
-              </div>
+          {CATEGORIES.map((item, index) => {
+            const revealFrom =
+              index === 0 || index === 1 || index === 5
+                ? "-translate-x-10"
+                : index === 3 || index === 4 || index === 8
+                  ? "translate-x-10"
+                  : "translate-y-8 scale-95";
 
-              <span className="mt-3 whitespace-pre-line text-[#1F1F1F] font-medium leading-[1.3] text-[0.85rem] sm:text-[0.94rem]">
-                {item.label}
-              </span>
-            </div>
-          ))}
+            return (
+              <div
+                key={item.id}
+                style={{ transitionDelay: `${index * 65}ms` }}
+                className={`group w-[44%] min-[480px]:w-[29%] md:w-[21%] lg:w-[16%] flex flex-col items-center text-center transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  inView
+                    ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+                    : `opacity-0 ${revealFrom}`
+                }`}
+              >
+                <div className="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] lg:w-[88px] lg:h-[88px] rounded-full bg-[#E2762B] text-[#FFF8F0] flex items-center justify-center shadow-[0_8px_20px_rgba(226,118,43,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(226,118,43,0.28)] [&>svg]:w-[50px] [&>svg]:h-[50px] sm:[&>svg]:w-[56px] sm:[&>svg]:h-[56px] lg:[&>svg]:w-[60px] lg:[&>svg]:h-[60px]">
+                  {item.icon}
+                </div>
+
+                <span className="mt-3 whitespace-pre-line text-[#1F1F1F] font-medium leading-[1.3] text-[0.85rem] sm:text-[0.94rem]">
+                  {item.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
