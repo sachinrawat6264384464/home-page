@@ -3,6 +3,7 @@ import { SpacesSection } from "@/components/SpacesSection";
 import { StatsSection } from "@/components/StatsSection";
 import { PartnersSection } from "@/components/PartnersSection";
 import { EssenceFeaturesSection } from "@/components/EssenceFeaturesSection";
+import { VideoShowcaseSection } from "@/components/VideoShowcaseSection";
 import { LogoMarqueeSection } from "@/components/LogoMarqueeSection";
 import { Footer } from "@/components/Footer";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <StatsSection />
       <PartnersSection />
       <EssenceFeaturesSection />
+      <VideoShowcaseSection />
       <LogoMarqueeSection />
       <Footer />
     </main>

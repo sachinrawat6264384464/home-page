@@ -7,14 +7,15 @@
   --font-display: var(--font-playfair), Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 html,
 body {
   background-color: #000000;
   color: #ffffff;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 520px;
 }
 
 .hero-glow {

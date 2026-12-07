@@ -55,36 +55,15 @@ export function HeroSection() {
     let lightProgress = 0;
     let currentAngle = -16;
     let currentSpeed = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
     let rafId = 0;
+    let isHeroVisible = true;
 
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const tickFan = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      // Keep crisp static photo blades at scroll=0; spin smoothly as lights turn on
-      const isSpinActive = !prefersReducedMotion && lightProgress > 0.025;
-      const targetSpeed = isSpinActive
-        ? 150 + Math.min(1, lightProgress * 1.4) * 390
-        : 0;
-      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 5.5);
-
-      if (isSpinActive) {
-        currentAngle = (currentAngle + currentSpeed * dt) % 360;
-      } else if (lightProgress <= 0.025 && currentSpeed < 5) {
-        currentAngle = -16;
-      } else {
-        currentAngle = (currentAngle + currentSpeed * dt) % 360;
-      }
-
-      const rotorOpacity = prefersReducedMotion
-        ? 0
-        : Math.min(1, Math.max(0, (lightProgress - 0.02) / 0.08));
-
+    const applyFanDom = (rotorOpacity: number, angle: number, progress: number) => {
       if (staticDarkFanImgRef.current) {
         staticDarkFanImgRef.current.setAttribute(
           "opacity",
@@ -100,18 +79,78 @@ export function HeroSection() {
       if (fanBladesRef.current) {
         fanBladesRef.current.setAttribute(
           "transform",
-          `rotate(${currentAngle.toFixed(2)})`
+          `rotate(${angle.toFixed(2)})`
         );
       }
       if (fanLitBladesRef.current) {
-        const litOpacity = Math.min(1, Math.max(0, (lightProgress - 0.06) * 1.45));
+        const litOpacity = Math.min(1, Math.max(0, (progress - 0.06) * 1.45));
         fanLitBladesRef.current.setAttribute("opacity", litOpacity.toFixed(3));
       }
-
-      rafId = window.requestAnimationFrame(tickFan);
     };
 
-    rafId = window.requestAnimationFrame(tickFan);
+    const tickFan = (now: number) => {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const isSpinActive = !prefersReducedMotion && lightProgress > 0.025;
+      const targetSpeed = isSpinActive
+        ? 160 + Math.min(1, lightProgress * 1.4) * 380
+        : 0;
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 6);
+
+      if (isSpinActive) {
+        currentAngle = (currentAngle + currentSpeed * dt) % 360;
+      } else if (lightProgress <= 0.025 && currentSpeed < 4) {
+        currentSpeed = 0;
+        currentAngle = -16;
+      } else {
+        currentAngle = (currentAngle + currentSpeed * dt) % 360;
+      }
+
+      const rotorOpacity = prefersReducedMotion
+        ? 0
+        : Math.min(1, Math.max(0, (lightProgress - 0.02) / 0.08));
+
+      applyFanDom(rotorOpacity, currentAngle, lightProgress);
+
+      // Stop RAF loop cleanly when settled at dark or scrolled offscreen
+      if (isHeroVisible && (isSpinActive || currentSpeed > 2)) {
+        rafId = window.requestAnimationFrame(tickFan);
+      } else {
+        rafId = 0;
+        lastTime = 0;
+      }
+    };
+
+    const ensureFanLoop = () => {
+      if (prefersReducedMotion || rafId || !isHeroVisible) return;
+      if (lightProgress > 0.025 || currentSpeed > 2) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tickFan);
+      }
+    };
+
+    const wrapperNode = wrapperRef.current;
+    const visibilityObserver = wrapperNode
+      ? new IntersectionObserver(
+          ([entry]) => {
+            isHeroVisible = entry.isIntersecting;
+            if (isHeroVisible) {
+              ensureFanLoop();
+            } else if (rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = 0;
+              lastTime = 0;
+            }
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+
+    if (wrapperNode && visibilityObserver) {
+      visibilityObserver.observe(wrapperNode);
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -119,21 +158,26 @@ export function HeroSection() {
           trigger: wrapperRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.45,
+          scrub: true,
           onUpdate: (self) => {
             lightProgress = self.progress;
+            if (lightProgress > 0.025) {
+              ensureFanLoop();
+            } else if (!rafId) {
+              applyFanDom(0, -16, 0);
+            }
           },
         },
       });
 
-      // Ultra-soft downward light beams pour from each fixture and merge into one another
+      // Soft downward light beams pour from each fixture and merge into one another
       coneRefs.current.forEach((cone, idx) => {
         if (!cone) return;
         const src = CONE_LIGHTS[idx];
         tl.fromTo(
           cone,
-          { opacity: 0, scale: 0.14, svgOrigin: `${src.cx} ${src.cy}` },
-          { opacity: 1, scale: 2.15, duration: 0.72, ease: "power1.inOut" },
+          { opacity: 0, scale: 0.2, svgOrigin: `${src.cx} ${src.cy}` },
+          { opacity: 1, scale: 1.9, duration: 0.72, ease: "power1.inOut" },
           0.05 + src.delayOffset
         );
       });
@@ -149,14 +193,14 @@ export function HeroSection() {
       tl.fromTo(
         tvGlowRef.current,
         { opacity: 0, scale: 0.35, svgOrigin: "180 280" },
-        { opacity: 1, scale: 2.4, duration: 0.65, ease: "power1.inOut" },
+        { opacity: 1, scale: 2.2, duration: 0.65, ease: "power1.inOut" },
         0.1
       );
 
       tl.fromTo(
         ceilingCoveRef.current,
         { opacity: 0, scale: 0.4, svgOrigin: "526 110" },
-        { opacity: 1, scale: 2.2, duration: 0.6, ease: "power1.inOut" },
+        { opacity: 1, scale: 2.0, duration: 0.6, ease: "power1.inOut" },
         0.16
       );
 
@@ -176,14 +220,25 @@ export function HeroSection() {
     }, wrapperRef);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      visibilityObserver?.disconnect();
       ctx.revert();
     };
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative h-[145vh] w-full bg-black">
+    <div ref={wrapperRef} className="relative h-[125vh] w-full bg-black">
       <section className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+        {/* Eager-preloaded initial dark frame for instant first paint */}
+        <Image
+          src="/hero-dark.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center pointer-events-none select-none"
+        />
         {/* Top-Left Brand Logo */}
         <Link
           href="/"
@@ -228,27 +283,12 @@ export function HeroSection() {
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
           <defs>
-            <linearGradient id="cone-vertical-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-              <stop offset="45%" stopColor="#ffffff" stopOpacity="0.82" />
-              <stop offset="80%" stopColor="#ffffff" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-            </linearGradient>
-
             <radialGradient id="soft-ambient-pool" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="35%" stopColor="#ffffff" stopOpacity="0.82" />
-              <stop offset="70%" stopColor="#ffffff" stopOpacity="0.35" />
+              <stop offset="32%" stopColor="#ffffff" stopOpacity="0.82" />
+              <stop offset="68%" stopColor="#ffffff" stopOpacity="0.32" />
               <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
             </radialGradient>
-
-            <filter id="cone-beam-blur" x="-80%" y="-60%" width="260%" height="240%">
-              <feGaussianBlur stdDeviation="38" />
-            </filter>
-
-            <filter id="cove-soft-blur" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="46" />
-            </filter>
 
             <linearGradient id="fan-blade-dark" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#080b10" />
@@ -263,44 +303,36 @@ export function HeroSection() {
               <stop offset="100%" stopColor="#180d07" />
             </linearGradient>
 
-            <clipPath id="fan-hub-clip">
-              <path d="M 521 14 H 551 L 546 41 H 541 V 70 Q 559 76 559 90 A 23 16 0 0 1 513 90 Q 513 76 531 70 V 41 H 526 Z" />
-            </clipPath>
-
             <mask id="hero-room-light-mask">
               <rect x="0" y="0" width="1024" height="546" fill="#000000" />
 
-              {/* Softly feathered downward light cones */}
-              {CONE_LIGHTS.map((src, idx) => {
-                const halfSpread = src.spreadX;
-                const bottomY = src.cy + src.dropY;
-                const apexHalf = 18;
-                return (
-                  <g
-                    key={`cone-${src.id}`}
-                    ref={(el) => {
-                      coneRefs.current[idx] = el;
-                    }}
-                    opacity={0}
-                  >
-                    <path
-                      d={`M ${src.cx - apexHalf} ${src.cy - 6} L ${src.cx + apexHalf} ${src.cy - 6} L ${src.cx + halfSpread} ${bottomY} Q ${src.cx} ${bottomY + 55} ${src.cx - halfSpread} ${bottomY} Z`}
-                      fill="url(#cone-vertical-fade)"
-                      filter="url(#cone-beam-blur)"
-                    />
-                  </g>
-                );
-              })}
+              {/* Hardware-accelerated feathered spotlight cones (zero SVG filter blur) */}
+              {CONE_LIGHTS.map((src, idx) => (
+                <g
+                  key={`cone-${src.id}`}
+                  ref={(el) => {
+                    coneRefs.current[idx] = el;
+                  }}
+                  opacity={0}
+                >
+                  <ellipse
+                    cx={src.cx}
+                    cy={src.cy + src.dropY * 0.4}
+                    rx={src.spreadX * 0.62}
+                    ry={src.dropY * 0.56}
+                    fill="url(#soft-ambient-pool)"
+                  />
+                </g>
+              ))}
 
-              {/* Ceiling cove & upper ambient glow so ceiling blends naturally */}
+              {/* Ceiling cove & upper ambient glow */}
               <ellipse
                 ref={ceilingCoveRef}
                 cx={526}
                 cy={110}
-                rx={380}
-                ry={125}
+                rx={440}
+                ry={175}
                 fill="url(#soft-ambient-pool)"
-                filter="url(#cove-soft-blur)"
                 opacity={0}
               />
 
@@ -319,10 +351,9 @@ export function HeroSection() {
                 ref={tvGlowRef}
                 cx={180}
                 cy={280}
-                rx={135}
-                ry={175}
+                rx={185}
+                ry={225}
                 fill="url(#soft-ambient-pool)"
-                filter="url(#cove-soft-blur)"
                 opacity={0}
               />
 
@@ -403,22 +434,22 @@ export function HeroSection() {
             </g>
           </g>
 
-          {/* Original Fan Motor, Canopy & Glowing LED Ring layered cleanly over blade roots */}
-          <g clipPath="url(#fan-hub-clip)">
+          {/* Lightweight 52x96 Fan Motor, Canopy & Glowing LED Ring layered cleanly over blade roots */}
+          <g>
             <image
               ref={fanHubDarkRef}
-              href="/hero-dark.jpg"
-              x="0"
-              y="0"
-              width="1024"
-              height="546"
+              href="/hero-fan-hub-dark.png"
+              x={510}
+              y={12}
+              width={52}
+              height={96}
             />
             <image
-              href="/hero-lit.jpg"
-              x="0"
-              y="0"
-              width="1024"
-              height="546"
+              href="/hero-fan-hub-lit.png"
+              x={510}
+              y={12}
+              width={52}
+              height={96}
               mask="url(#hero-room-light-mask)"
             />
           </g>

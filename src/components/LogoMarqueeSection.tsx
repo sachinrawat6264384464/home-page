@@ -43,9 +43,11 @@ const ROW_TWO_LOGOS: MarqueeLogoItem[] = [
 function MarqueeRow({
   items,
   direction,
+  active,
 }: {
   items: MarqueeLogoItem[];
   direction: "left" | "right";
+  active: boolean;
 }) {
   const trackItems = [...items, ...items];
 
@@ -53,6 +55,8 @@ function MarqueeRow({
     <div className="group relative w-full overflow-hidden">
       <div
         className={`flex w-max items-center gap-5 sm:gap-6 pr-5 sm:pr-6 will-change-transform group-hover:[animation-play-state:paused] ${
+          active ? "" : "[animation-play-state:paused]"
+        } ${
           direction === "right"
             ? "animate-marquee-right"
             : "animate-marquee-left"
@@ -75,15 +79,20 @@ function MarqueeRow({
 }
 
 export function LogoMarqueeSection() {
-  const { ref, inView } = useInView<HTMLElement>({
+  const { ref: revealRef, inView } = useInView<HTMLDivElement>({
     threshold: 0.15,
     rootMargin: "0px 0px -40px 0px",
+  });
+  const { ref: activeRef, inView: marqueeActive } = useInView<HTMLElement>({
+    threshold: 0.01,
+    rootMargin: "160px 0px",
+    once: false,
   });
 
   return (
     <section
-      ref={ref}
-      className="relative w-full bg-[#FFF2E2] py-14 sm:py-20 md:py-24 overflow-hidden"
+      ref={activeRef}
+      className="cv-auto relative w-full bg-[#FFF2E2] py-14 sm:py-20 md:py-24 overflow-hidden"
     >
       {/* Subtle Left & Right Cream Edge Fades */}
       <div
@@ -95,14 +104,18 @@ export function LogoMarqueeSection() {
         className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 md:w-28 z-10 bg-gradient-to-l from-[#FFF2E2] to-transparent"
       />
 
-      <div className="flex flex-col gap-5 sm:gap-7">
+      <div ref={revealRef} className="flex flex-col gap-5 sm:gap-7">
         {/* Row 1: 6 logos moving Left -> Right (enters from left) */}
         <div
           className={`transition-all duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             inView ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-12"
           }`}
         >
-          <MarqueeRow items={ROW_ONE_LOGOS} direction="right" />
+          <MarqueeRow
+            items={ROW_ONE_LOGOS}
+            direction="right"
+            active={marqueeActive}
+          />
         </div>
 
         {/* Row 2: 6 logos moving Right -> Left (enters from right) */}
@@ -112,7 +125,11 @@ export function LogoMarqueeSection() {
             inView ? "opacity-100 translate-x-0" : "opacity-0 translate-x-12"
           }`}
         >
-          <MarqueeRow items={ROW_TWO_LOGOS} direction="left" />
+          <MarqueeRow
+            items={ROW_TWO_LOGOS}
+            direction="left"
+            active={marqueeActive}
+          />
         </div>
       </div>
     </section>

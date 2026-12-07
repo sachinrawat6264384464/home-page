@@ -14,7 +14,7 @@ export function Footer() {
     <footer
       ref={ref}
       style={{ backgroundColor: "#E2762B" }}
-      className="w-full bg-[#E2762B] text-white px-5 sm:px-[7.3%] pt-12 pb-8 sm:pt-14 sm:pb-9 overflow-x-clip"
+      className="cv-auto w-full bg-[#E2762B] text-white px-5 sm:px-[7.3%] pt-12 pb-8 sm:pt-14 sm:pb-9 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
