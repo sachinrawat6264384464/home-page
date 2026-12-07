@@ -43,9 +43,75 @@ export function HeroSection() {
   const tvGlowRef = useRef<SVGEllipseElement | null>(null);
   const ceilingCoveRef = useRef<SVGEllipseElement | null>(null);
   const ambientFillRef = useRef<SVGRectElement | null>(null);
+  const fanHubDarkRef = useRef<SVGImageElement | null>(null);
+  const staticDarkFanImgRef = useRef<SVGImageElement | null>(null);
+  const fanRotorGroupRef = useRef<SVGGElement | null>(null);
+  const fanBladesRef = useRef<SVGGElement | null>(null);
+  const fanLitBladesRef = useRef<SVGGElement | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+
+    let lightProgress = 0;
+    let currentAngle = -16;
+    let currentSpeed = 0;
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const tickFan = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      // Keep crisp static photo blades at scroll=0; spin smoothly as lights turn on
+      const isSpinActive = !prefersReducedMotion && lightProgress > 0.025;
+      const targetSpeed = isSpinActive
+        ? 150 + Math.min(1, lightProgress * 1.4) * 390
+        : 0;
+      currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 5.5);
+
+      if (isSpinActive) {
+        currentAngle = (currentAngle + currentSpeed * dt) % 360;
+      } else if (lightProgress <= 0.025 && currentSpeed < 5) {
+        currentAngle = -16;
+      } else {
+        currentAngle = (currentAngle + currentSpeed * dt) % 360;
+      }
+
+      const rotorOpacity = prefersReducedMotion
+        ? 0
+        : Math.min(1, Math.max(0, (lightProgress - 0.02) / 0.08));
+
+      if (staticDarkFanImgRef.current) {
+        staticDarkFanImgRef.current.setAttribute(
+          "opacity",
+          (1 - rotorOpacity).toFixed(3)
+        );
+      }
+      if (fanRotorGroupRef.current) {
+        fanRotorGroupRef.current.setAttribute(
+          "opacity",
+          rotorOpacity.toFixed(3)
+        );
+      }
+      if (fanBladesRef.current) {
+        fanBladesRef.current.setAttribute(
+          "transform",
+          `rotate(${currentAngle.toFixed(2)})`
+        );
+      }
+      if (fanLitBladesRef.current) {
+        const litOpacity = Math.min(1, Math.max(0, (lightProgress - 0.06) * 1.45));
+        fanLitBladesRef.current.setAttribute("opacity", litOpacity.toFixed(3));
+      }
+
+      rafId = window.requestAnimationFrame(tickFan);
+    };
+
+    rafId = window.requestAnimationFrame(tickFan);
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -53,7 +119,10 @@ export function HeroSection() {
           trigger: wrapperRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.45,
+          scrub: 0.45,
+          onUpdate: (self) => {
+            lightProgress = self.progress;
+          },
         },
       });
 
@@ -100,17 +169,20 @@ export function HeroSection() {
       );
 
       tl.to(
-        darkRoomImgRef.current,
+        [darkRoomImgRef.current, fanHubDarkRef.current],
         { opacity: 0, duration: 0.36, ease: "power1.inOut" },
         0.54
       );
     }, wrapperRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ctx.revert();
+    };
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative h-[235vh] w-full bg-black">
+    <div ref={wrapperRef} className="relative h-[145vh] w-full bg-black">
       <section className="sticky top-0 h-screen w-full overflow-hidden bg-black">
         {/* Top-Left Brand Logo */}
         <Link
@@ -177,6 +249,23 @@ export function HeroSection() {
             <filter id="cove-soft-blur" x="-60%" y="-60%" width="220%" height="220%">
               <feGaussianBlur stdDeviation="46" />
             </filter>
+
+            <linearGradient id="fan-blade-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#080b10" />
+              <stop offset="45%" stopColor="#121720" />
+              <stop offset="100%" stopColor="#070a0f" />
+            </linearGradient>
+
+            <linearGradient id="fan-blade-lit" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#1c0f08" />
+              <stop offset="45%" stopColor="#3f2414" />
+              <stop offset="82%" stopColor="#2e1a0e" />
+              <stop offset="100%" stopColor="#180d07" />
+            </linearGradient>
+
+            <clipPath id="fan-hub-clip">
+              <path d="M 521 14 H 551 L 546 41 H 541 V 70 Q 559 76 559 90 A 23 16 0 0 1 513 90 Q 513 76 531 70 V 41 H 526 Z" />
+            </clipPath>
 
             <mask id="hero-room-light-mask">
               <rect x="0" y="0" width="1024" height="546" fill="#000000" />
@@ -252,7 +341,7 @@ export function HeroSection() {
 
           <image
             ref={darkRoomImgRef}
-            href="/hero-dark.jpg"
+            href="/hero-dark-nofan.jpg"
             x="0"
             y="0"
             width="1024"
@@ -260,13 +349,79 @@ export function HeroSection() {
           />
 
           <image
-            href="/hero-lit.jpg"
+            href="/hero-lit-nofan.jpg"
             x="0"
             y="0"
             width="1024"
             height="546"
             mask="url(#hero-room-light-mask)"
           />
+
+          {/* Original crisp dark photograph while fan is stopped at top */}
+          <image
+            ref={staticDarkFanImgRef}
+            href="/hero-dark.jpg"
+            x="0"
+            y="0"
+            width="1024"
+            height="546"
+            opacity={1}
+          />
+
+          {/* 3D Perspective Rotating Ceiling Fan Blades (fades in smoothly when room illuminates) */}
+          <g
+            ref={fanRotorGroupRef}
+            transform="translate(536, 79) scale(1, 0.27)"
+            opacity={0}
+          >
+            <g ref={fanBladesRef} transform="rotate(-16)">
+              {[0, 120, 240].map((deg) => (
+                <path
+                  key={`dark-blade-${deg}`}
+                  transform={`rotate(${deg})`}
+                  d="M 18 -8 L 158 -13 Q 168 -12 168 0 Q 168 12 158 13 L 18 8 Z"
+                  fill="url(#fan-blade-dark)"
+                />
+              ))}
+
+              <g ref={fanLitBladesRef} opacity={0}>
+                {[0, 120, 240].map((deg) => (
+                  <g key={`lit-blade-${deg}`} transform={`rotate(${deg})`}>
+                    <path
+                      d="M 18 -8 L 158 -13 Q 168 -12 168 0 Q 168 12 158 13 L 18 8 Z"
+                      fill="url(#fan-blade-lit)"
+                    />
+                    <path
+                      d="M 22 -5.5 L 156 -9.5"
+                      stroke="rgba(255, 206, 160, 0.18)"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                ))}
+              </g>
+            </g>
+          </g>
+
+          {/* Original Fan Motor, Canopy & Glowing LED Ring layered cleanly over blade roots */}
+          <g clipPath="url(#fan-hub-clip)">
+            <image
+              ref={fanHubDarkRef}
+              href="/hero-dark.jpg"
+              x="0"
+              y="0"
+              width="1024"
+              height="546"
+            />
+            <image
+              href="/hero-lit.jpg"
+              x="0"
+              y="0"
+              width="1024"
+              height="546"
+              mask="url(#hero-room-light-mask)"
+            />
+          </g>
         </svg>
       </section>
     </div>

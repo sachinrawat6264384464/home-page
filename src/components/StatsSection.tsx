@@ -38,8 +38,8 @@ function StatDial({
   const ticks = useMemo(() => {
     const cx = 110;
     const cy = 110;
-    const innerR = 73;
-    const outerR = 92;
+    const innerR = 76;
+    const outerR = 96;
 
     return Array.from({ length: TICK_COUNT }, (_, i) => {
       const angle = (i / TICK_COUNT) * Math.PI * 2 - Math.PI / 2;
@@ -86,60 +86,34 @@ function StatDial({
 
   const currentValue = progress * item.target;
   const displayValue = active ? formatCount(currentValue, item.target) : "0";
-  const litTicks = Math.floor(progress * TICK_COUNT);
-  const settled = progress >= 1;
-
-  const revealFrom =
-    index === 0
-      ? "-translate-x-10 sm:-translate-x-12"
-      : index === 3
-        ? "translate-x-10 sm:translate-x-12"
-        : "translate-y-10 scale-90";
 
   return (
-    <div
-      style={{ transitionDelay: `${index * 110}ms` }}
-      className={`group relative flex items-center justify-center transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        active
-          ? "opacity-100 translate-x-0 translate-y-0 scale-100"
-          : `opacity-0 ${revealFrom}`
-      }`}
-    >
-      <div className="relative w-[116px] h-[116px] min-[375px]:w-[132px] min-[375px]:h-[132px] sm:w-[152px] sm:h-[152px] lg:w-[164px] lg:h-[164px] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+    <div className="relative flex items-center justify-center">
+      <div className="relative w-[152px] h-[152px] min-[375px]:w-[172px] min-[375px]:h-[172px] sm:w-[205px] sm:h-[205px] lg:w-[230px] lg:h-[230px] flex items-center justify-center">
         <svg
           viewBox="0 0 220 220"
           className="absolute inset-0 w-full h-full"
           aria-hidden="true"
         >
-          {ticks.map((tick, idx) => {
-            const isActiveTick = idx < litTicks;
-            return (
-              <line
-                key={idx}
-                x1={tick.x1}
-                y1={tick.y1}
-                x2={tick.x2}
-                y2={tick.y2}
-                stroke={
-                  settled
-                    ? "rgba(255, 255, 255, 0.55)"
-                    : isActiveTick
-                      ? "rgba(255, 255, 255, 0.88)"
-                      : "rgba(255, 255, 255, 0.2)"
-                }
-                strokeWidth="1.25"
-                strokeLinecap="round"
-                className="transition-colors duration-300 group-hover:stroke-white/85"
-              />
-            );
-          })}
+          {ticks.map((tick, idx) => (
+            <line
+              key={idx}
+              x1={tick.x1}
+              y1={tick.y1}
+              x2={tick.x2}
+              y2={tick.y2}
+              stroke="rgba(255, 255, 255, 0.58)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+            />
+          ))}
         </svg>
 
         <div className="relative z-10 flex flex-col items-center justify-center text-center select-none">
-          <span className="tabular-nums text-white font-bold tracking-[-0.02em] leading-none text-[1.75rem] min-[375px]:text-[2rem] sm:text-[2.35rem] lg:text-[2.65rem]">
+          <span className="tabular-nums text-white font-bold tracking-[-0.02em] leading-none text-[2.2rem] min-[375px]:text-[2.5rem] sm:text-[3.1rem] lg:text-[3.5rem]">
             {displayValue}
           </span>
-          <span className="mt-1 sm:mt-1.5 text-[0.5rem] min-[375px]:text-[0.54rem] sm:text-[0.62rem] lg:text-[0.66rem] font-semibold tracking-[0.12em] uppercase text-[#FFE6D1]">
+          <span className="mt-1.5 sm:mt-2 text-[0.65rem] min-[375px]:text-[0.7rem] sm:text-[0.76rem] lg:text-[0.82rem] font-semibold tracking-[0.14em] uppercase text-[#FFE6D1]">
             {item.label}
           </span>
         </div>

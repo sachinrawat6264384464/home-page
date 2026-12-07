@@ -43,7 +43,7 @@ function PumpsIcon() {
       <circle cx="29" cy="34" r="10" fill="currentColor" />
       <rect x="33" y="24" width="15" height="20" rx="5" fill="currentColor" />
       {/* Motor cooling ribs */}
-      <path d="M36 28h10M36 32h10M36 36h10M36 40h10" stroke="#E2762B" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M36 28h10M36 32h10M36 36h10M36 40h10" stroke="var(--tile-bg, #FFF9F2)" strokeWidth="1.8" strokeLinecap="round" />
       {/* Left suction pipe */}
       <rect x="13" y="31" width="7" height="6" rx="1" fill="currentColor" />
       <rect x="11" y="29" width="3" height="10" rx="1" fill="currentColor" />
@@ -71,7 +71,7 @@ function HeatingSolutionsIcon() {
       {/* Flame inside house */}
       <path
         d="M27.5 31c2.8 2.8 4 5.2 4 7.6a4.5 4.5 0 1 1-9 0c0-2.1 1.3-4.1 2.8-5.4.3 1.4 1.1 2.2 2.2 2.4-.5-1.5-.3-3.1 0-4.6z"
-        fill="#E2762B"
+        fill="var(--tile-bg, #FFF9F2)"
       />
       {/* Digital thermostat controller */}
       <rect
@@ -80,7 +80,7 @@ function HeatingSolutionsIcon() {
         width="13"
         height="24"
         rx="3"
-        fill="#E2762B"
+        fill="var(--tile-bg, #FFF9F2)"
         stroke="currentColor"
         strokeWidth="2.5"
       />
@@ -130,10 +130,10 @@ function ElectricAppliancesIcon() {
         strokeLinecap="round"
       />
       {/* Pitcher vertical measurement lines */}
-      <path d="M27 21l1 12M32 21v12M37 21l-1 12" stroke="#E2762B" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M27 21l1 12M32 21v12M37 21l-1 12" stroke="var(--tile-bg, #FFF9F2)" strokeWidth="1.7" strokeLinecap="round" />
       {/* Base */}
       <path d="M23 39h18l2.5 11.5h-23L23 39z" fill="currentColor" />
-      <circle cx="32" cy="44.5" r="2.6" fill="#E2762B" />
+      <circle cx="32" cy="44.5" r="2.6" fill="var(--tile-bg, #FFF9F2)" />
       <rect x="22" y="51.5" width="4" height="2" rx="1" fill="currentColor" />
       <rect x="38" y="51.5" width="4" height="2" rx="1" fill="currentColor" />
     </svg>
@@ -156,7 +156,7 @@ function KitchenIcon() {
       {/* Lower counter & oven */}
       <rect x="25" y="34" width="25" height="3" fill="currentColor" />
       <rect x="25" y="38" width="12" height="12" rx="1" fill="currentColor" />
-      <rect x="27.5" y="41" width="7" height="5.5" rx="0.5" fill="#E2762B" />
+      <rect x="27.5" y="41" width="7" height="5.5" rx="0.5" fill="var(--tile-bg, #FFF9F2)" />
       <rect x="39" y="38" width="11" height="12" rx="1" fill="currentColor" />
       {/* Faucet */}
       <path d="M44 34v-4a2 2 0 0 1 4 0v1" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
@@ -211,32 +211,12 @@ function TileAdhesiveIcon() {
   );
 }
 
-function ValvesIcon() {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
-      {/* Top valve handle */}
-      <rect x="24" y="15" width="16" height="3.5" rx="1.5" fill="currentColor" />
-      <rect x="30" y="18.5" width="4" height="7" fill="currentColor" />
-      {/* Left & right flanges */}
-      <rect x="13" y="28" width="4" height="16" rx="1" fill="currentColor" />
-      <rect x="47" y="28" width="4" height="16" rx="1" fill="currentColor" />
-      <rect x="17" y="31.5" width="30" height="9" fill="currentColor" />
-      {/* Center wheel body */}
-      <circle cx="32" cy="36" r="10.5" fill="currentColor" />
-      <circle cx="32" cy="36" r="6.5" fill="#E2762B" />
-      <circle cx="32" cy="36" r="3.2" fill="currentColor" />
-      {/* Spokes */}
-      <path d="M32 29v14M25 36h14" stroke="currentColor" strokeWidth="1.8" />
-    </svg>
-  );
-}
-
 function ManholesIcon() {
   return (
     <svg viewBox="0 0 64 64" fill="none" className="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
       {/* Outer ring */}
       <circle cx="32" cy="32" r="19" fill="currentColor" />
-      <circle cx="32" cy="32" r="10.5" fill="#E2762B" />
+      <circle cx="32" cy="32" r="10.5" fill="var(--tile-bg, #FFF9F2)" />
       {/* Vertical grate slots */}
       <rect x="24.5" y="23" width="2.6" height="18" rx="1.2" fill="currentColor" />
       <rect x="30.7" y="22" width="2.6" height="20" rx="1.2" fill="currentColor" />
@@ -246,7 +226,7 @@ function ManholesIcon() {
         const rad = (deg * Math.PI) / 180;
         const bx = (32 + Math.cos(rad) * 14.8).toFixed(2);
         const by = (32 + Math.sin(rad) * 14.8).toFixed(2);
-        return <circle key={deg} cx={bx} cy={by} r="1.5" fill="#E2762B" />;
+        return <circle key={deg} cx={bx} cy={by} r="1.5" fill="var(--tile-bg, #FFF9F2)" />;
       })}
     </svg>
   );
@@ -266,7 +246,6 @@ const CATEGORIES: SpaceCategory[] = [
   { id: "appliances", label: "Electric\nAppliances", icon: <ElectricAppliancesIcon /> },
   { id: "kitchen", label: "Kitchen", icon: <KitchenIcon /> },
   { id: "adhesive", label: "Tile Adhesive\n& Chemicals", icon: <TileAdhesiveIcon /> },
-  { id: "valves", label: "Domestic &\nIndustrial Valves", icon: <ValvesIcon /> },
   { id: "manholes", label: "Manholes &\nDrainages", icon: <ManholesIcon /> },
 ];
 
@@ -279,9 +258,17 @@ export function SpacesSection() {
   return (
     <section
       ref={ref}
-      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] py-12 sm:py-16 md:py-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)] overflow-x-clip"
+      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] pt-3 sm:pt-4 pb-12 sm:pb-16 md:pb-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)]"
     >
-      <div className="mx-auto max-w-[1140px]">
+      {/* Prominent Top-Border Display Banner Bridging Hero & Spaces */}
+      <div className="relative z-30 -mt-10 sm:-mt-12 mb-7 sm:mb-10 mx-auto w-fit max-w-full rounded-2xl bg-[#FFF2E2] px-6 sm:px-12 py-3 sm:py-4 border border-[#E2762B]/25 shadow-[0_-10px_28px_rgba(0,0,0,0.14),0_10px_26px_rgba(13,62,98,0.08)]">
+        <p className="text-center font-extrabold tracking-[-0.02em] leading-none text-[1.45rem] min-[375px]:text-[1.7rem] sm:text-[2.3rem] md:text-[2.75rem] lg:text-[3.05rem] whitespace-nowrap">
+          <span className="text-[#0D3E62]">An Essence of </span>
+          <span className="text-[#E2762B]">Space</span>
+        </p>
+      </div>
+
+      <div className="mx-auto max-w-[1140px] overflow-x-clip">
         {/* Centered Single-Line Section Heading */}
         <h2
           className={`text-center text-[#E2762B] font-extrabold uppercase tracking-[-0.015em] leading-[1.12] text-[1.45rem] min-[375px]:text-[1.65rem] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[2.95rem] md:whitespace-nowrap mb-10 sm:mb-12 transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -293,33 +280,45 @@ export function SpacesSection() {
           WHAT WE BRING TO EVERY SPACE
         </h2>
 
-        {/* Centered Responsive Flex Rows (5 on top row, 4 centered on bottom row on desktop) */}
-        <div className="flex flex-wrap justify-center gap-x-6 sm:gap-x-8 lg:gap-x-7 xl:gap-x-10 gap-y-8 sm:gap-y-10">
-          {CATEGORIES.map((item, index) => {
+        {/* Symmetric 4 x 2 Checkerboard Tile Grid */}
+        <div className="rounded-xl overflow-hidden border border-[#0D3E62]/10 shadow-[0_14px_38px_rgba(13,62,98,0.06)] grid grid-cols-2 md:grid-cols-4">
+          {CATEGORIES.map((item, idx) => {
+            const row = Math.floor(idx / 4);
+            const col = idx % 4;
+            const isWarmShade = (row + col) % 2 === 1;
             const revealFrom =
-              index === 0 || index === 1 || index === 5
+              col === 0
                 ? "-translate-x-10"
-                : index === 3 || index === 4 || index === 8
+                : col === 3
                   ? "translate-x-10"
                   : "translate-y-8 scale-95";
 
             return (
               <div
                 key={item.id}
-                style={{ transitionDelay: `${index * 65}ms` }}
-                className={`group w-[44%] min-[480px]:w-[29%] md:w-[21%] lg:w-[16%] flex flex-col items-center text-center transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  inView
-                    ? "opacity-100 translate-x-0 translate-y-0 scale-100"
-                    : `opacity-0 ${revealFrom}`
-                }`}
+                className={`group relative flex flex-col items-center justify-center text-center min-h-[155px] sm:min-h-[175px] lg:min-h-[190px] px-4 py-6 cursor-pointer transition-all duration-300 ${
+                  row === 1 ? "md:border-t md:border-[#0D3E62]/10" : ""
+                } ${
+                  isWarmShade
+                    ? "bg-[#FCE8D0] [--tile-bg:#FCE8D0]"
+                    : "bg-[#FFF9F2] [--tile-bg:#FFF9F2]"
+                } hover:bg-[#E2762B] hover:[--tile-bg:#E2762B]`}
               >
-                <div className="w-[74px] h-[74px] sm:w-[82px] sm:h-[82px] lg:w-[88px] lg:h-[88px] rounded-full bg-[#E2762B] text-[#FFF8F0] flex items-center justify-center shadow-[0_8px_20px_rgba(226,118,43,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_14px_28px_rgba(226,118,43,0.28)] [&>svg]:w-[50px] [&>svg]:h-[50px] sm:[&>svg]:w-[56px] sm:[&>svg]:h-[56px] lg:[&>svg]:w-[60px] lg:[&>svg]:h-[60px]">
-                  {item.icon}
+                <div
+                  style={{ transitionDelay: `${idx * 65}ms` }}
+                  className={`flex flex-col items-center transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    inView
+                      ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+                      : `opacity-0 ${revealFrom}`
+                  }`}
+                >
+                  <div className="text-[#E2762B] group-hover:text-white transition-all duration-300 group-hover:scale-110 [&>svg]:w-[46px] [&>svg]:h-[46px] sm:[&>svg]:w-[54px] sm:[&>svg]:h-[54px]">
+                    {item.icon}
+                  </div>
+                  <span className="mt-3.5 whitespace-pre-line text-[#1F1F1F] group-hover:text-white font-semibold leading-[1.32] text-[0.84rem] sm:text-[0.92rem] transition-colors duration-300">
+                    {item.label}
+                  </span>
                 </div>
-
-                <span className="mt-3 whitespace-pre-line text-[#1F1F1F] font-medium leading-[1.3] text-[0.85rem] sm:text-[0.94rem]">
-                  {item.label}
-                </span>
               </div>
             );
           })}
