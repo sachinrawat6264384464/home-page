@@ -258,17 +258,24 @@ export function SpacesSection() {
   return (
     <section
       ref={ref}
-      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] pt-3 sm:pt-4 pb-12 sm:pb-16 md:pb-20 px-6 sm:px-[7.3%] shadow-[0_-14px_40px_rgba(0,0,0,0.12)]"
+      className="relative z-20 -mt-6 rounded-t-[24px] sm:rounded-t-[30px] w-full bg-[#FFF2E2] shadow-[0_-14px_40px_rgba(0,0,0,0.12)] overflow-x-clip"
     >
-      {/* Prominent Top-Border Display Banner Bridging Hero & Spaces */}
-      <div className="relative z-30 -mt-10 sm:-mt-12 mb-7 sm:mb-10 mx-auto w-fit max-w-full rounded-2xl bg-[#FFF2E2] px-6 sm:px-12 py-3 sm:py-4 border border-[#E2762B]/25 shadow-[0_-10px_28px_rgba(0,0,0,0.14),0_10px_26px_rgba(13,62,98,0.08)]">
-        <p className="text-center font-extrabold tracking-[-0.02em] leading-none text-[1.45rem] min-[375px]:text-[1.7rem] sm:text-[2.3rem] md:text-[2.75rem] lg:text-[3.05rem] whitespace-nowrap">
-          <span className="text-[#0D3E62]">An Essence of </span>
-          <span className="text-[#E2762B]">Space</span>
-        </p>
+      {/* Full-Width Top Orange Banner Bridging Hero & Spaces */}
+      <div
+        style={{ backgroundColor: "#E2762B" }}
+        className="w-full rounded-t-[24px] sm:rounded-t-[30px] bg-[#E2762B] py-12 sm:py-16 md:py-20 px-6 sm:px-[7.3%]"
+      >
+        <div className="mx-auto max-w-[1320px] flex flex-col items-center justify-center text-center">
+          <p className="font-display tracking-[-0.015em] leading-[1.06] text-[2.45rem] min-[375px]:text-[2.85rem] sm:text-[3.9rem] md:text-[4.8rem] lg:text-[5.75rem]">
+            <span className="font-medium italic text-white/95">
+              An Essence of{" "}
+            </span>
+            <span className="font-bold not-italic text-white">Space</span>
+          </p>
+        </div>
       </div>
 
-      <div className="mx-auto max-w-[1140px] overflow-x-clip">
+      <div className="mx-auto max-w-[1360px] pt-10 sm:pt-14 md:pt-16 pb-14 sm:pb-20 md:pb-24 px-4 sm:px-[4.5%]">
         {/* Centered Single-Line Section Heading */}
         <h2
           className={`text-center text-[#E2762B] font-extrabold uppercase tracking-[-0.015em] leading-[1.12] text-[1.45rem] min-[375px]:text-[1.65rem] sm:text-[2.2rem] md:text-[2.6rem] lg:text-[2.95rem] md:whitespace-nowrap mb-10 sm:mb-12 transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -281,7 +288,7 @@ export function SpacesSection() {
         </h2>
 
         {/* Symmetric 4 x 2 Checkerboard Tile Grid */}
-        <div className="rounded-xl overflow-hidden border border-[#0D3E62]/10 shadow-[0_14px_38px_rgba(13,62,98,0.06)] grid grid-cols-2 md:grid-cols-4">
+        <div className="rounded-2xl overflow-hidden border border-[#0D3E62]/10 shadow-[0_14px_38px_rgba(13,62,98,0.06)] grid grid-cols-2 md:grid-cols-4">
           {CATEGORIES.map((item, idx) => {
             const row = Math.floor(idx / 4);
             const col = idx % 4;
@@ -296,7 +303,7 @@ export function SpacesSection() {
             return (
               <div
                 key={item.id}
-                className={`group relative flex flex-col items-center justify-center text-center min-h-[155px] sm:min-h-[175px] lg:min-h-[190px] px-4 py-6 cursor-pointer transition-all duration-300 ${
+                className={`group relative flex flex-col items-center justify-center text-center min-h-[185px] sm:min-h-[215px] lg:min-h-[245px] px-5 py-8 sm:py-10 cursor-pointer transition-all duration-300 ${
                   row === 1 ? "md:border-t md:border-[#0D3E62]/10" : ""
                 } ${
                   isWarmShade
@@ -312,10 +319,10 @@ export function SpacesSection() {
                       : `opacity-0 ${revealFrom}`
                   }`}
                 >
-                  <div className="text-[#E2762B] group-hover:text-white transition-all duration-300 group-hover:scale-110 [&>svg]:w-[46px] [&>svg]:h-[46px] sm:[&>svg]:w-[54px] sm:[&>svg]:h-[54px]">
+                  <div className="text-[#E2762B] group-hover:text-white transition-all duration-300 group-hover:scale-110 [&>svg]:w-[60px] [&>svg]:h-[60px] sm:[&>svg]:w-[72px] sm:[&>svg]:h-[72px] lg:[&>svg]:w-[82px] lg:[&>svg]:h-[82px]">
                     {item.icon}
                   </div>
-                  <span className="mt-3.5 whitespace-pre-line text-[#1F1F1F] group-hover:text-white font-semibold leading-[1.32] text-[0.84rem] sm:text-[0.92rem] transition-colors duration-300">
+                  <span className="mt-4 sm:mt-5 whitespace-pre-line text-[#1F1F1F] group-hover:text-white font-semibold leading-[1.3] text-[0.95rem] sm:text-[1.06rem] lg:text-[1.15rem] transition-colors duration-300">
                     {item.label}
                   </span>
                 </div>
