@@ -20,6 +20,7 @@ export interface BrandDetail {
   tagline: string;
   accentBg: string;
   showcaseImage: string;
+  mobileShowcaseImage: string;
   showcaseAlt: string;
   paragraphs: string[];
   products: BrandProduct[];
@@ -32,6 +33,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "Plumbing & Drainage Solutions Since 1996",
     accentBg: "#7E2F34",
     showcaseImage: "/heroes/astral-hero.jpg",
+    mobileShowcaseImage: "/heroes/astral-mobile.jpg",
     showcaseAlt: "Astral Pipes architectural plumbing and drainage showcase",
     paragraphs: [
       "Astral Pipes is a leading Indian manufacturer of plumbing and drainage solutions, specializing in high-quality plastic pipes and fittings since 1996. The company offers a diverse range of durable products, including PVC, CPVC, and SWR pipes for water supply and drainage applications.",
@@ -60,6 +62,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "Infrastructure, Water & Surface Solutions Since 2017",
     accentBg: "#D37A42",
     showcaseImage: "/heroes/jasper-hero.jpg",
+    mobileShowcaseImage: "/heroes/jasper-mobile.jpg",
     showcaseAlt: "Jasper architectural water systems and drainage showcase",
     paragraphs: [
       "Founded in 2017, Jasper swiftly emerged as a leader in Central India, renowned for its high-quality manhole covers. Now expanding into tile adhesives, water filtration, and electric water geysers, the brand remains committed to innovation, durability, and customer satisfaction.",
@@ -102,6 +105,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "Global Water Heating & Purification Innovators",
     accentBg: "#6B282F",
     showcaseImage: "/heroes/aosmith-hero.jpg",
+    mobileShowcaseImage: "/heroes/aosmith-mobile.jpg",
     showcaseAlt: "A. O. Smith water heating and purification showcase",
     paragraphs: [
       "A. O. Smith India, a subsidiary of A. O. Smith Corporation, has established a strong reputation since 1995 for high-quality water heaters and purifiers tailored for Indian consumers. Utilizing advanced technology, the company offers energy-efficient electric and gas water heaters, along with water purifiers for safe drinking water.",
@@ -144,6 +148,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "Intelligent Water & Pump Engineering",
     accentBg: "#C20000",
     showcaseImage: "/heroes/grundfos-hero.jpg",
+    mobileShowcaseImage: "/heroes/grundfos-mobile.jpg",
     showcaseAlt: "Grundfos pump systems architectural showcase",
     paragraphs: [
       "Grundfos is a global leader in advanced pump solutions and water technology, offering reliable and energy-efficient systems for residential, commercial and industrial applications. Its solutions support everything from everyday water supply and pressure boosting to wastewater management and water treatment.",
@@ -193,6 +198,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "European Precision Piping & Radiant Systems",
     accentBg: "#5D242B",
     showcaseImage: "/heroes/kantherm-hero.jpg",
+    mobileShowcaseImage: "/heroes/kantherm-mobile.jpg",
     showcaseAlt: "System KAN-therm radiant and piping showcase",
     paragraphs: [
       "KAN-therm is an international provider of advanced piping and installation systems, offering reliable solutions for water supply, heating, cooling and fire protection. Its product range combines modern materials, precision engineering and efficient installation technologies for residential, commercial and industrial projects.",
@@ -221,6 +227,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "European Excellence in Bathware Since 1989",
     accentBg: "#8E432C",
     showcaseImage: "/heroes/aquini-hero.jpg",
+    mobileShowcaseImage: "/heroes/aquini-mobile.jpg",
     showcaseAlt: "Aquini European Excellence bathware showcase",
     paragraphs: [
       "Founded in 1989, Aqua Plumbings specializes in high-quality faucets, showers, and bathroom accessories, emphasizing design and customer service. Their luxury range, Aquini, merges art and elegance, offering a diverse selection of products designed in Italy that reflect international quality standards.",
@@ -256,6 +263,7 @@ export const BRANDS: BrandDetail[] = [
     tagline: "Trusted Consumer Electricals Since 1937",
     accentBg: "#843437",
     showcaseImage: "/heroes/crompton-hero.jpg",
+    mobileShowcaseImage: "/heroes/crompton-mobile.jpg",
     showcaseAlt: "Crompton lighting, ceiling fans, and appliances showcase",
     paragraphs: [
       "Crompton Greaves Consumer Electricals Limited, commonly known as Crompton, is a leading Indian company specializing in consumer electrical products since 1937. It offers a wide range of items, including fans, lighting solutions, pumps, and small appliances, with a strong focus on quality, innovation, and customer satisfaction.",

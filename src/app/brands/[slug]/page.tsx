@@ -27,18 +27,27 @@ export default async function BrandDetailPage({
 
   return (
     <main className="min-h-screen bg-[#FFF2E2] text-[#1F1F1F] flex flex-col overflow-x-clip">
-      {/* Single Seamless Full-Width & Full-Height Widescreen Hero Image */}
+      {/* Single Seamless Full-Width & Full-Height Hero Image (Portrait on Mobile, 16:9 on Desktop) */}
       <section
         style={{ backgroundColor: brand.accentBg }}
-        className="relative w-full h-[85vh] sm:h-screen min-h-[580px] text-white overflow-hidden"
+        className="relative w-full h-[84svh] md:h-screen min-h-[520px] text-white overflow-hidden"
       >
+        <Image
+          src={brand.mobileShowcaseImage}
+          alt={brand.showcaseAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center md:hidden"
+        />
+
         <Image
           src={brand.showcaseImage}
           alt={brand.showcaseAlt}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="hidden md:block object-cover object-center"
         />
 
         {/* Subtle Top Scrim for Header Readability */}
