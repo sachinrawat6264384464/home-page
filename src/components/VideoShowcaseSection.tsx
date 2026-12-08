@@ -8,7 +8,7 @@ import { ScrollReveal } from "./ScrollReveal";
  */
 const YOUTUBE_VIDEO_URL =
   process.env.NEXT_PUBLIC_YOUTUBE_VIDEO_URL ??
-  "https://www.youtube.com/watch?v=dFVOZKi9EhA";
+  "https://www.youtube.com/watch?v=TaowLwiMXws";
 
 function extractYouTubeId(input: string): string | null {
   const value = input.trim();
