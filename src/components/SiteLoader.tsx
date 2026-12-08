@@ -5,24 +5,30 @@ import Image from "next/image";
 
 /**
  * Full-screen one-time intro preloader on a clean white canvas featuring an
- * overhead architectural pendant light switching on and casting a warm light
- * beam onto the Harish emblem, lasting 3 seconds on initial load.
+ * overhead architectural pendant light illuminating the Harish emblem,
+ * followed by a double-leaf French window opening reveal into the hero scene.
  */
 export function SiteLoader() {
-  const [exiting, setExiting] = useState(false);
+  const [contentFading, setContentFading] = useState(false);
+  const [windowOpening, setWindowOpening] = useState(false);
   const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
-    const exitTimer = window.setTimeout(() => {
-      setExiting(true);
-    }, 2450);
+    const fadeContentTimer = window.setTimeout(() => {
+      setContentFading(true);
+    }, 2200);
+
+    const openWindowTimer = window.setTimeout(() => {
+      setWindowOpening(true);
+    }, 2400);
 
     const unmountTimer = window.setTimeout(() => {
       setMounted(false);
-    }, 3000);
+    }, 3150);
 
     return () => {
-      window.clearTimeout(exitTimer);
+      window.clearTimeout(fadeContentTimer);
+      window.clearTimeout(openWindowTimer);
       window.clearTimeout(unmountTimer);
     };
   }, []);
@@ -33,12 +39,45 @@ export function SiteLoader() {
     <div
       role="status"
       aria-label="Loading Harish Sanitation Group"
-      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white px-6 overflow-hidden select-none transition-opacity duration-[550ms] ease-out ${
-        exiting ? "opacity-0 pointer-events-none" : "opacity-100"
+      style={{ perspective: "1800px" }}
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6 overflow-hidden select-none ${
+        windowOpening ? "pointer-events-none" : "pointer-events-auto"
       }`}
     >
-      {/* Overhead Architectural Pendant Fixture anchored cleanly above center */}
-      <div className="relative flex flex-col items-center w-full max-w-[460px]">
+      {/* Left Window Shutter */}
+      <div
+        style={{
+          transformOrigin: "left center",
+          transform: windowOpening ? "rotateY(96deg)" : "rotateY(0deg)",
+          opacity: windowOpening ? 0.15 : 1,
+        }}
+        className={`fixed inset-y-0 left-0 w-1/2 bg-white transition-[transform,opacity,box-shadow,border-color] duration-[720ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          windowOpening
+            ? "border-r border-[#E4DBD1] shadow-[18px_0_48px_rgba(0,0,0,0.28)]"
+            : "border-r border-transparent"
+        }`}
+      />
+
+      {/* Right Window Shutter */}
+      <div
+        style={{
+          transformOrigin: "right center",
+          transform: windowOpening ? "rotateY(-96deg)" : "rotateY(0deg)",
+          opacity: windowOpening ? 0.15 : 1,
+        }}
+        className={`fixed inset-y-0 right-0 w-1/2 bg-white transition-[transform,opacity,box-shadow,border-color] duration-[720ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          windowOpening
+            ? "border-l border-[#E4DBD1] shadow-[-18px_0_48px_rgba(0,0,0,0.28)]"
+            : "border-l border-transparent"
+        }`}
+      />
+
+      {/* Overhead Architectural Pendant Fixture & Harish Emblem */}
+      <div
+        className={`relative z-20 flex flex-col items-center w-full max-w-[460px] transition-all duration-300 ease-out ${
+          contentFading ? "opacity-0 scale-[0.98]" : "opacity-100 scale-100"
+        }`}
+      >
         <div className="relative z-20 flex flex-col items-center animate-loader-cord">
           {/* Thin architectural suspension rod/cord */}
           <div className="w-[1.5px] h-16 sm:h-24 bg-gradient-to-b from-transparent via-[#222222]/45 to-[#1F1F1F]" />
