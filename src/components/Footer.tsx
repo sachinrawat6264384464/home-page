@@ -17,10 +17,10 @@ export function Footer() {
       className="cv-auto w-full bg-[#E2762B] text-white px-5 sm:px-[7.3%] pt-12 pb-8 sm:pt-14 sm:pb-9 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-7 items-start">
           {/* Left: Logo + Brand Tagline — enters from left */}
           <div
-            className={`md:col-span-5 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`lg:col-span-4 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               inView
                 ? "opacity-100 translate-x-0"
                 : "opacity-0 -translate-x-10 sm:-translate-x-12"
@@ -36,15 +36,15 @@ export function Footer() {
               />
             </Link>
 
-            <h2 className="mt-5 max-w-md text-white font-semibold uppercase tracking-[0.14em] text-sm sm:text-[15px] leading-[1.75]">
+            <h2 className="mt-5 max-w-sm text-white font-semibold uppercase tracking-[0.14em] text-sm sm:text-[15px] leading-[1.75]">
               TRANSFORMING HOMES WITH INTEGRITY &amp; INNOVATION SINCE &rsquo;89.
             </h2>
           </div>
 
           {/* Middle: Quick Links — enters from center */}
           <div
-            style={{ transitionDelay: "100ms" }}
-            className={`md:col-span-3 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            style={{ transitionDelay: "90ms" }}
+            className={`lg:col-span-2 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               inView
                 ? "opacity-100 translate-y-0 scale-100"
                 : "opacity-0 translate-y-8 scale-[0.97]"
@@ -78,13 +78,13 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Right: Contact Details — enters from right */}
+          {/* Contact Details */}
           <div
-            style={{ transitionDelay: "180ms" }}
-            className={`md:col-span-4 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            style={{ transitionDelay: "150ms" }}
+            className={`lg:col-span-3 flex flex-col items-start text-left transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
               inView
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-10 sm:translate-x-12"
+                ? "opacity-100 translate-y-0 scale-100"
+                : "opacity-0 translate-y-8 scale-[0.97]"
             }`}
           >
             <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-white/80 mb-4">
@@ -103,7 +103,49 @@ export function Footer() {
               >
                 harish_saniations@yahoo.co.in
               </a>
+              <a
+                href="https://maps.app.goo.gl/yEEL55kVHV4u3CDXA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold text-white/95 underline underline-offset-4 hover:opacity-85 transition-opacity"
+              >
+                View Directions on Google Maps →
+              </a>
             </div>
+          </div>
+
+          {/* Right: Store Google Map Location — enters from right */}
+          <div
+            style={{ transitionDelay: "200ms" }}
+            className={`lg:col-span-3 flex flex-col items-start text-left w-full transition-all duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              inView
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 translate-x-10 sm:translate-x-12"
+            }`}
+          >
+            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-white/80 mb-3">
+              Our Location
+            </h3>
+            <div className="w-full h-[155px] rounded-xl overflow-hidden border border-white/30 bg-white/15 shadow-[0_10px_28px_rgba(0,0,0,0.16)]">
+              <iframe
+                title="Harish Sanitations Location Map"
+                src="https://maps.google.com/maps?q=Harish+Sanitations&ll=22.7749351,75.8936901&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <a
+              href="https://maps.app.goo.gl/yEEL55kVHV4u3CDXA"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 text-xs font-medium text-white/90 hover:underline underline-offset-4"
+            >
+              Harish Sanitations — Open in Maps →
+            </a>
           </div>
         </div>
 
