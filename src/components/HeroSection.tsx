@@ -248,10 +248,10 @@ export function HeroSection() {
           className="absolute top-4 sm:top-6 left-4 sm:left-[4%] z-30 inline-block"
         >
           <Image
-            src="/harish-footer-logo.png"
+            src="/harish-brand-logo.png"
             alt="Harish — Serving You With Integrity Since '89"
-            width={236}
-            height={65}
+            width={242}
+            height={68}
             priority
             className="w-[135px] sm:w-[175px] h-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
           />

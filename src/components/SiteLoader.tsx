@@ -177,10 +177,10 @@ export function SiteLoader() {
         <div className="relative flex flex-col items-center px-6">
           <div className="relative overflow-hidden px-2 py-1.5 animate-loader-logo">
             <Image
-              src="/harish-footer-logo.png"
+              src="/harish-brand-logo.png"
               alt="Harish — Serving You With Integrity Since '89"
-              width={236}
-              height={65}
+              width={242}
+              height={68}
               priority
               className="w-[185px] sm:w-[240px] h-auto drop-shadow-[0_10px_28px_rgba(226,118,43,0.18)]"
             />
