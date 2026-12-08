@@ -83,132 +83,95 @@ body {
 
 @keyframes heroLogoShimmer {
   0%,
-  72% {
-    transform: translateX(-160%) skewX(-22deg);
+  76% {
+    transform: translateX(-160%) skewX(-20deg);
     opacity: 0;
   }
-  82% {
-    opacity: 0.55;
+  85% {
+    opacity: 0.35;
   }
   94% {
-    opacity: 0.55;
+    opacity: 0.35;
   }
   100% {
-    transform: translateX(260%) skewX(-22deg);
+    transform: translateX(260%) skewX(-20deg);
     opacity: 0;
   }
 }
 
 .animate-hero-logo-shimmer {
-  animation: heroLogoShimmer 5.5s ease-in-out infinite;
+  animation: heroLogoShimmer 6.5s ease-in-out infinite;
 }
 
-@keyframes loaderCordDrop {
-  from {
-    transform: translateY(-48px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes loaderLightBeam {
+@keyframes loaderWarmBloom {
   0% {
     opacity: 0;
-    transform: scaleY(0.15) scaleX(0.6);
+    transform: scale(0.85);
   }
-  30% {
-    opacity: 0.95;
-  }
-  100% {
+  55% {
     opacity: 1;
-    transform: scaleY(1) scaleX(1);
-  }
-}
-
-@keyframes loaderBulbIgnite {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-  100% {
-    opacity: 0.95;
     transform: scale(1);
   }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
 }
 
-@keyframes loaderLogoIlluminate {
+@keyframes loaderLogoRevealWipe {
   0% {
     opacity: 0;
-    transform: translateY(10px);
-    filter: brightness(0.85);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(0);
-    filter: brightness(1.04);
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
+    clip-path: inset(0 0% 0 0);
     transform: translateY(0);
-    filter: brightness(1);
   }
 }
 
-@keyframes loaderWarmSweep {
+@keyframes loaderLightSheen {
   0% {
-    transform: translateX(-160%) skewX(-22deg);
+    transform: translateX(-160%) skewX(-20deg);
     opacity: 0;
   }
-  25% {
-    opacity: 0.7;
+  30% {
+    opacity: 0.45;
   }
   75% {
-    opacity: 0.7;
+    opacity: 0.45;
   }
   100% {
-    transform: translateX(260%) skewX(-22deg);
+    transform: translateX(260%) skewX(-20deg);
     opacity: 0;
   }
 }
 
-@keyframes loaderHairlineFill {
+@keyframes loaderRuleExpand {
   from {
     transform: scaleX(0);
+    opacity: 0.4;
   }
   to {
     transform: scaleX(1);
+    opacity: 1;
   }
 }
 
-.animate-loader-cord {
-  animation: loaderCordDrop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-loader-bloom {
+  animation: loaderWarmBloom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-loader-beam {
-  transform-origin: top center;
-  animation: loaderLightBeam 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+.animate-loader-wipe {
+  animation: loaderLogoRevealWipe 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
-.animate-loader-bulb {
-  animation: loaderBulbIgnite 0.55s ease-out 0.35s both;
+.animate-loader-sheen {
+  animation: loaderLightSheen 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.85s both;
 }
 
-.animate-loader-logo {
-  animation: loaderLogoIlluminate 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
-}
-
-.animate-loader-shimmer {
-  animation: loaderWarmSweep 1.2s ease-in-out 1.05s both;
-}
-
-.animate-loader-hairline {
+.animate-loader-rule {
   transform-origin: center;
-  animation: loaderHairlineFill 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  animation: loaderRuleExpand 1.95s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
 }
