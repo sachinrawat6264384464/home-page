@@ -81,33 +81,28 @@ body {
   animation: marqueeRight 32s linear infinite;
 }
 
-@keyframes loaderBarFill {
+@keyframes loaderCircleFill {
   from {
-    transform: scaleX(0);
+    stroke-dashoffset: 1043;
   }
   to {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes loaderSparkMove {
+@keyframes loaderSparkOrbit {
   from {
-    left: 0%;
-    opacity: 0.4;
-  }
-  15% {
-    opacity: 1;
+    transform: rotate(0deg);
   }
   to {
-    left: 100%;
-    opacity: 1;
+    transform: rotate(360deg);
   }
 }
 
 @keyframes loaderLogoReveal {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.92);
+    transform: translateY(10px) scale(0.92);
     filter: blur(8px);
   }
   100% {
@@ -134,17 +129,6 @@ body {
   }
 }
 
-@keyframes loaderLineExpand {
-  from {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
 @keyframes loaderGlowBreathe {
   0%,
   100% {
@@ -166,13 +150,14 @@ body {
   }
 }
 
-.animate-loader-bar {
-  transform-origin: left center;
-  animation: loaderBarFill 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.animate-loader-circle {
+  animation: loaderCircleFill 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.animate-loader-spark {
-  animation: loaderSparkMove 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.animate-loader-spark-orbit {
+  transform-box: view-box;
+  transform-origin: 180px 180px;
+  animation: loaderSparkOrbit 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-loader-logo {
@@ -183,15 +168,12 @@ body {
   animation: loaderShimmerSweep 1.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.75s both;
 }
 
-.animate-loader-line {
-  transform-origin: center;
-  animation: loaderLineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
-}
-
 .animate-loader-glow {
   animation: loaderGlowBreathe 2.6s ease-in-out infinite;
 }
 
 .animate-loader-orbit {
+  transform-box: view-box;
+  transform-origin: 180px 180px;
   animation: loaderOrbitSlow 18s linear infinite;
 }
