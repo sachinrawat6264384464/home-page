@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { TypewriterParagraphs } from "@/components/TypewriterParagraphs";
 
 const ORIGIN_PARAGRAPHS = [
   "Every space carries an essence, a quiet balance of form, flow, and function that makes it feel complete. At Harish Sanitations, this has been our pursuit since 1989.",
@@ -83,12 +82,11 @@ export default function AboutPage() {
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <ScrollReveal direction="left" className="lg:col-span-7">
-              <TypewriterParagraphs
-                paragraphs={ORIGIN_PARAGRAPHS}
-                startDelay={260}
-                totalDurationMs={3400}
-                className="space-y-5 text-[#222222] text-[15px] sm:text-[17px] leading-[1.75]"
-              />
+              <div className="space-y-5 text-[#222222] text-[15px] sm:text-[17px] leading-[1.75]">
+                {ORIGIN_PARAGRAPHS.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
+              </div>
             </ScrollReveal>
 
             <ScrollReveal
@@ -134,12 +132,11 @@ export default function AboutPage() {
                 ON ESSENCE
               </h2>
 
-              <TypewriterParagraphs
-                paragraphs={DIRECTOR_PARAGRAPHS}
-                startDelay={280}
-                totalDurationMs={3600}
-                className="mt-7 space-y-5 text-[#222222] text-[15px] sm:text-[16.5px] leading-[1.72]"
-              />
+              <div className="mt-7 space-y-5 text-[#222222] text-[15px] sm:text-[16.5px] leading-[1.72]">
+                {DIRECTOR_PARAGRAPHS.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
+              </div>
 
               <div className="mt-8 pt-6 border-t border-[#E2762B]/15">
                 <p className="text-base sm:text-lg font-bold italic text-[#1F1F1F]">

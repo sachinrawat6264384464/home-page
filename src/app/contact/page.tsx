@@ -247,8 +247,8 @@ export default function ContactPage() {
 
               <div className="w-full flex-1 min-h-[280px] lg:min-h-[320px] rounded-xl overflow-hidden border border-[#0D3E62]/10 bg-[#F5EAE0]">
                 <iframe
-                  title="Store Location Map"
-                  src="https://maps.google.com/maps?q=India&t=&z=5&ie=UTF8&iwloc=&output=embed"
+                  title="Harish Sanitations Location Map"
+                  src="https://maps.google.com/maps?q=Harish+Sanitations&ll=22.7749351,75.8936901&z=16&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -258,10 +258,17 @@ export default function ContactPage() {
                 />
               </div>
 
-              <p className="mt-2.5 px-1 text-xs text-[#5A6775]">
-                Location pin placeholder — share your exact showroom address or
-                coordinates anytime to update this map.
-              </p>
+              <div className="mt-2.5 px-1 flex items-center justify-between gap-3 text-xs text-[#5A6775]">
+                <span>Harish Sanitations</span>
+                <a
+                  href="https://maps.app.goo.gl/yEEL55kVHV4u3CDXA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#D66A15] hover:underline whitespace-nowrap"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
             </div>
           </div>
         </div>

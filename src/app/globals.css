@@ -83,13 +83,115 @@ body {
 
 @keyframes loaderBarFill {
   from {
-    transform: translateX(-100%);
+    transform: scaleX(0);
   }
   to {
-    transform: translateX(0%);
+    transform: scaleX(1);
+  }
+}
+
+@keyframes loaderSparkMove {
+  from {
+    left: 0%;
+    opacity: 0.4;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+@keyframes loaderLogoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes loaderShimmerSweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes loaderLineExpand {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes loaderGlowBreathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes loaderOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
 .animate-loader-bar {
-  animation: loaderBarFill 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left center;
+  animation: loaderBarFill 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-loader-spark {
+  animation: loaderSparkMove 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-loader-logo {
+  animation: loaderLogoReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-loader-shimmer {
+  animation: loaderShimmerSweep 1.25s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.75s both;
+}
+
+.animate-loader-line {
+  transform-origin: center;
+  animation: loaderLineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.animate-loader-glow {
+  animation: loaderGlowBreathe 2.6s ease-in-out infinite;
+}
+
+.animate-loader-orbit {
+  animation: loaderOrbitSlow 18s linear infinite;
 }

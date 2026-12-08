@@ -230,15 +230,17 @@ export function HeroSection() {
     <div ref={wrapperRef} className="relative h-[125vh] w-full bg-black">
       <section className="sticky top-0 h-screen w-full overflow-hidden bg-black">
         {/* Eager-preloaded initial dark frame for instant first paint */}
-        <Image
-          src="/hero-dark.jpg"
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center pointer-events-none select-none"
-        />
+        <div className="absolute inset-0 pointer-events-none select-none">
+          <Image
+            src="/hero-dark.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
         {/* Top-Left Brand Logo */}
         <Link
           href="/"
