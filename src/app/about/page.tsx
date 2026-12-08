@@ -16,27 +16,24 @@ const DIRECTOR_PARAGRAPHS = [
   "Comfort and functionality remain at the heart of every plumbing and bathroom solution we deliver. As our offerings evolve toward more premium, design-led products, our craftsmanship and attention to detail remain constant. We are, and will always be, dedicated to exceptional service and the lasting relationships we build with every customer who trusts us with their space.",
 ];
 
-const HERITAGE_PILLARS = [
+const ORIGIN_POINTS = [
   {
-    number: "01",
-    tag: "SINCE 1989",
+    label: "Since 1989",
     title: "Built on Integrity & Trust",
-    description:
-      "Over three decades of ethical business practices, transparency, and unwavering commitment to quality.",
+    detail:
+      "Ethical business practices, transparency, and a commitment to lasting quality.",
   },
   {
-    number: "02",
-    tag: "37+ YEARS",
+    label: "37+ Years",
     title: "Family-Oriented Culture",
-    description:
-      "Loyalty, collaboration, and long-term relationships with customers, dealers, and global brands.",
+    detail:
+      "Long-term relationships built on loyalty with customers, dealers, and global brands.",
   },
   {
-    number: "03",
-    tag: "GLOBAL EXCELLENCE",
-    title: "Luxury & Premium Essentials",
-    description:
-      "World-class bathroom fixtures and piping solutions curated from leading manufacturers worldwide.",
+    label: "Global Standards",
+    title: "Luxury & Essentials",
+    detail:
+      "World-class bathroom fixtures and piping solutions curated from leading manufacturers.",
   },
 ];
 
@@ -72,118 +69,47 @@ export default function AboutPage() {
       {/* Section 1: The Origin of Our Essence */}
       <section
         aria-labelledby="origin-heading"
-        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-12 sm:py-16 lg:py-20 overflow-x-clip"
+        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-14 sm:py-20 lg:py-24 overflow-x-clip"
       >
-        <div className="mx-auto w-full max-w-[1240px]">
-          {/* Editorial Header Strip */}
-          <div className="pb-8 mb-9 sm:mb-11 border-b border-[#E2762B]/20 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
-            <ScrollReveal direction="left" className="lg:col-span-8">
-              <div className="flex items-center gap-3 mb-3.5">
-                <span className="inline-block h-[2px] w-8 bg-[#E2762B]" />
-                <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#1F1F1F]">
-                  Harish Sanitations • Est. 1989
-                </span>
-              </div>
+        <div className="mx-auto w-full max-w-[1200px]">
+          <ScrollReveal direction="left">
+            <h1
+              id="origin-heading"
+              className="text-[#E2762B] font-extrabold uppercase tracking-[-0.02em] leading-[1.06] text-[2rem] sm:text-[2.75rem] lg:text-[3.3rem]"
+            >
+              THE ORIGIN OF OUR ESSENCE
+            </h1>
+          </ScrollReveal>
 
-              <h1
-                id="origin-heading"
-                className="font-extrabold uppercase tracking-[-0.025em] leading-[1.02] text-[2.3rem] sm:text-[3.2rem] lg:text-[3.85rem]"
-              >
-                <span className="text-[#E2762B]">THE ORIGIN OF </span>
-                <span className="block sm:inline text-[#1F1F1F]">
-                  OUR ESSENCE
-                </span>
-              </h1>
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <ScrollReveal direction="left" className="lg:col-span-7">
+              <TypewriterParagraphs
+                paragraphs={ORIGIN_PARAGRAPHS}
+                startDelay={260}
+                totalDurationMs={3400}
+                className="space-y-5 text-[#222222] text-[15px] sm:text-[17px] leading-[1.75]"
+              />
             </ScrollReveal>
 
             <ScrollReveal
               direction="right"
-              delay={120}
-              className="lg:col-span-4 lg:text-right"
+              delay={140}
+              className="lg:col-span-5 border-l-2 border-[#E2762B]/30 pl-6 sm:pl-8 space-y-7"
             >
-              <p className="font-display italic text-[#4A3B31] text-xl sm:text-[1.4rem] leading-snug">
-                &ldquo;True luxury lies in getting the essentials right.&rdquo;
-              </p>
-            </ScrollReveal>
-          </div>
-
-          {/* Balanced Two-Column Editorial + Heritage Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left: Framed Editorial Story Card */}
-            <ScrollReveal
-              direction="left"
-              className="lg:col-span-7 flex"
-            >
-              <div className="w-full rounded-2xl bg-[#FFF9F2] border border-[#E2762B]/15 p-6 sm:p-9 lg:p-10 shadow-[0_14px_38px_rgba(120,62,20,0.06)] flex flex-col justify-between">
-                <TypewriterParagraphs
-                  paragraphs={ORIGIN_PARAGRAPHS}
-                  startDelay={280}
-                  totalDurationMs={3600}
-                  className="space-y-5 text-[#222222] text-[15px] sm:text-[17px] leading-[1.76]"
-                />
-
-                <div className="mt-8 pt-5 border-t border-[#E2762B]/15 flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="text-[#1F1F1F]">
-                    Piping &amp; Bathware Pioneers
-                  </span>
-                  <span className="text-[#E2762B]">
-                    Global Brand Partnerships
-                  </span>
+              {ORIGIN_POINTS.map((point) => (
+                <div key={point.label}>
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#E2762B]">
+                    {point.label}
+                  </p>
+                  <h2 className="mt-1 text-base sm:text-lg font-bold text-[#1F1F1F]">
+                    {point.title}
+                  </h2>
+                  <p className="mt-1 text-sm text-[#4A4A4A] leading-relaxed">
+                    {point.detail}
+                  </p>
                 </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Right: Burnt Orange Milestone Card + 3 Numbered Pillars */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-              <ScrollReveal direction="right">
-                <div
-                  style={{ backgroundColor: "#E2762B" }}
-                  className="rounded-2xl bg-[#E2762B] text-white p-6 sm:p-7 shadow-[0_14px_34px_rgba(226,118,43,0.22)] grid grid-cols-2 divide-x divide-white/25"
-                >
-                  <div className="pr-4">
-                    <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                      1989
-                    </p>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFE6D1]">
-                      Year Founded
-                    </p>
-                  </div>
-                  <div className="pl-5">
-                    <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                      37+
-                    </p>
-                    <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FFE6D1]">
-                      Years of Legacy
-                    </p>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              {HERITAGE_PILLARS.map((item, idx) => (
-                <ScrollReveal
-                  key={item.tag}
-                  direction={idx === 1 ? "center" : "right"}
-                  delay={(idx + 1) * 110}
-                >
-                  <div className="group rounded-2xl bg-[#FFF9F2] border border-[#E2762B]/15 hover:border-[#E2762B]/55 p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 flex items-start gap-4">
-                    <span className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#E2762B]/12 text-[#E2762B] font-extrabold text-sm tracking-wider group-hover:bg-[#E2762B] group-hover:text-white transition-colors duration-300">
-                      {item.number}
-                    </span>
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#E2762B]">
-                        {item.tag}
-                      </p>
-                      <h2 className="mt-1 text-base sm:text-lg font-bold text-[#1F1F1F]">
-                        {item.title}
-                      </h2>
-                      <p className="mt-1.5 text-sm text-[#4A4A4A] leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
               ))}
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

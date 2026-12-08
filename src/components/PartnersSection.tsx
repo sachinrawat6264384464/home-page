@@ -50,20 +50,16 @@ export function PartnersSection() {
             >
               <Link
                 href={`/brands/${brand.slug}`}
-                className="group w-full rounded-2xl bg-white border border-[#0D3E62]/10 hover:border-[#E2762B]/65 p-6 sm:p-7 shadow-[0_10px_28px_rgba(13,62,98,0.06)] hover:shadow-[0_18px_40px_rgba(226,118,43,0.16)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center justify-between text-center"
+                className="group relative w-full min-h-[156px] sm:min-h-[172px] rounded-2xl bg-white border border-[#0D3E62]/10 hover:border-[#E2762B]/65 p-6 sm:p-7 shadow-[0_10px_28px_rgba(13,62,98,0.06)] hover:shadow-[0_18px_40px_rgba(226,118,43,0.16)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col items-center justify-center text-center"
               >
-                <div className="w-full h-[84px] sm:h-[96px] flex items-center justify-center [&>svg]:max-h-[72px] [&>svg]:w-auto [&>svg]:max-w-[90%] transition-transform duration-300 group-hover:scale-105">
+                <div className="w-full h-[84px] sm:h-[96px] flex items-center justify-center [&>svg]:max-h-[72px] [&>svg]:w-auto [&>svg]:max-w-[90%] transition-transform duration-300 group-hover:-translate-y-2.5 group-focus-visible:-translate-y-2.5">
                   <BrandLogo slug={brand.slug} />
                 </div>
 
-                <div className="mt-5 pt-4 w-full border-t border-[#0D3E62]/8 flex items-center justify-between text-xs font-bold uppercase tracking-[0.12em]">
-                  <span className="text-[#5A6775]">
-                    {brand.products.length} Products
-                  </span>
-                  <span className="text-[#E2762B] inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                    Explore <span aria-hidden="true">→</span>
-                  </span>
-                </div>
+                <span className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#E2762B] opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
+                  <span>Explore More</span>
+                  <span aria-hidden="true">→</span>
+                </span>
               </Link>
             </ScrollReveal>
           );
