@@ -241,36 +241,46 @@ export function HeroSection() {
             className="object-cover object-center"
           />
         </div>
-        {/* Top-Left Brand Logo */}
+        {/* Top-Left Brand Logo with Warm Backlight & Light Shimmer */}
         <Link
           href="/"
           aria-label="Harish Home"
-          className="absolute top-4 sm:top-6 left-4 sm:left-[4%] z-30 inline-block"
+          className="group absolute top-4 sm:top-6 left-4 sm:left-[4%] z-30 inline-block animate-hero-fade-up"
         >
-          <Image
-            src="/harish-brand-logo.png"
-            alt="Harish — Serving You With Integrity Since '89"
-            width={242}
-            height={68}
-            priority
-            className="w-[135px] sm:w-[175px] h-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-4 -inset-y-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,244,230,0.28)_0%,rgba(226,118,43,0.12)_48%,transparent_76%)] blur-md transition-opacity duration-500 group-hover:opacity-100 opacity-85"
           />
+          <span className="relative block overflow-hidden px-1 py-0.5 transition-transform duration-300 ease-out group-hover:scale-[1.03]">
+            <Image
+              src="/harish-brand-logo.png"
+              alt="Harish — Serving You With Integrity Since '89"
+              width={242}
+              height={68}
+              priority
+              className="relative w-[140px] sm:w-[180px] h-auto drop-shadow-[0_2px_10px_rgba(255,244,230,0.2)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-hero-logo-shimmer"
+            />
+          </span>
         </Link>
 
-        {/* Top-Right Navigation Buttons */}
+        {/* Top-Right Simple Navigation Links */}
         <nav
           aria-label="Hero navigation"
-          className="absolute top-5 sm:top-7 right-4 sm:right-[4%] z-30 flex items-center gap-2.5 sm:gap-3"
+          className="absolute top-6 sm:top-8 right-5 sm:right-[4%] z-30 flex items-center gap-6 sm:gap-8 animate-hero-fade-up"
         >
           <Link
             href="/about"
-            className="rounded-full bg-black/40 hover:bg-white/20 backdrop-blur-md border border-white/25 px-4 sm:px-5 py-2 text-[0.8rem] sm:text-sm font-medium tracking-wide text-white transition-all duration-300"
+            className="relative py-1 text-[13px] sm:text-sm font-medium tracking-[0.04em] text-white/90 hover:text-white transition-colors duration-200 after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#E2762B] after:transition-all after:duration-300 hover:after:w-full"
           >
             About
           </Link>
           <Link
             href="/contact"
-            className="rounded-full bg-[#E2762B] hover:bg-[#cc6420] px-4 sm:px-5 py-2 text-[0.8rem] sm:text-sm font-semibold tracking-wide text-white shadow-[0_6px_20px_rgba(226,118,43,0.35)] transition-all duration-300"
+            className="px-4 py-1.5 rounded-[4px] border border-white/55 text-[13px] sm:text-sm font-medium tracking-[0.03em] text-white hover:bg-white hover:text-[#111111] hover:border-white transition-colors duration-200"
           >
             Contact Us
           </Link>

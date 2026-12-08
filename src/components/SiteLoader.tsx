@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 /**
- * Full-screen one-time architectural intro preloader displaying the Harish
- * emblem inside a glowing circular progress ring with metallic shimmer sweep
- * and a split-curtain reveal lasting 3 seconds on initial load.
+ * Full-screen one-time intro preloader on a clean white canvas featuring an
+ * overhead architectural pendant light switching on and casting a warm light
+ * beam onto the Harish emblem, lasting 3 seconds on initial load.
  */
 export function SiteLoader() {
   const [exiting, setExiting] = useState(false);
@@ -33,168 +33,82 @@ export function SiteLoader() {
     <div
       role="status"
       aria-label="Loading Harish Sanitation Group"
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden pointer-events-auto select-none"
+      className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white px-6 overflow-hidden select-none transition-opacity duration-[550ms] ease-out ${
+        exiting ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
     >
-      {/* Top & bottom architectural curtains that split apart on exit */}
-      <div
-        className={`absolute inset-x-0 top-0 h-1/2 bg-[#07090E] transition-transform duration-[550ms] ease-[cubic-bezier(0.77,0,0.175,1)] ${
-          exiting ? "-translate-y-full" : "translate-y-0"
-        }`}
-      >
-        <div
-          className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#E2762B]/60 to-transparent transition-opacity duration-300 ${
-            exiting ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      </div>
+      {/* Overhead Architectural Pendant Fixture anchored cleanly above center */}
+      <div className="relative flex flex-col items-center w-full max-w-[460px]">
+        <div className="relative z-20 flex flex-col items-center animate-loader-cord">
+          {/* Thin architectural suspension rod/cord */}
+          <div className="w-[1.5px] h-16 sm:h-24 bg-gradient-to-b from-transparent via-[#222222]/45 to-[#1F1F1F]" />
 
-      <div
-        className={`absolute inset-x-0 bottom-0 h-1/2 bg-[#07090E] transition-transform duration-[550ms] ease-[cubic-bezier(0.77,0,0.175,1)] ${
-          exiting ? "translate-y-full" : "translate-y-0"
-        }`}
-      >
-        <div
-          className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E2762B]/60 to-transparent transition-opacity duration-300 ${
-            exiting ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      </div>
-
-      {/* Subtle architectural frame brackets & ambient glow */}
-      <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${
-          exiting ? "opacity-0" : "opacity-100"
-        }`}
-      >
-        {/* Soft warm copper & crimson ambient glow */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(226,118,43,0.18)_0%,rgba(139,30,36,0.08)_44%,transparent_72%)] animate-loader-glow" />
-
-        {/* Four architectural corner hairline brackets */}
-        <span className="absolute top-6 left-6 sm:top-10 sm:left-10 w-6 h-6 border-t border-l border-[#E2762B]/45" />
-        <span className="absolute top-6 right-6 sm:top-10 sm:right-10 w-6 h-6 border-t border-r border-[#E2762B]/45" />
-        <span className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 w-6 h-6 border-b border-l border-[#E2762B]/45" />
-        <span className="absolute bottom-6 right-6 sm:bottom-10 sm:right-10 w-6 h-6 border-b border-r border-[#E2762B]/45" />
-      </div>
-
-      {/* Centerpiece: Circular Progress Ring + Harish Logo */}
-      <div
-        className={`relative z-10 flex items-center justify-center w-[280px] h-[280px] sm:w-[360px] sm:h-[360px] transition-all duration-[350ms] ease-out ${
-          exiting ? "opacity-0 scale-105" : "opacity-100 scale-100"
-        }`}
-      >
-        {/* Circular Architectural SVG Progress Ring */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 360 360"
-          className="absolute inset-0 w-full h-full overflow-visible"
-        >
-          <defs>
-            <linearGradient
-              id="harishRingGradient"
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#8B1E24" />
-              <stop offset="50%" stopColor="#E2762B" />
-              <stop offset="100%" stopColor="#F7B267" />
-            </linearGradient>
-
-            <filter
-              id="harishSparkGlow"
-              x="-100%"
-              y="-100%"
-              width="300%"
-              height="300%"
-            >
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* Subtle outer dotted orbit halo */}
-          <g className="origin-[180px_180px] animate-loader-orbit opacity-35">
-            <circle
-              cx="180"
-              cy="180"
-              r="176"
-              fill="none"
-              stroke="#E2762B"
-              strokeWidth="0.75"
-              strokeDasharray="3 11"
+          {/* Minimalist Matte Pendant Lamp Shade + Warm Igniting Bulb */}
+          <svg
+            aria-hidden="true"
+            width="84"
+            height="44"
+            viewBox="0 0 84 44"
+            className="block -mt-[1px] overflow-visible"
+          >
+            {/* Brass socket collar */}
+            <rect x="37" y="0" width="10" height="7" rx="1.5" fill="#C96A24" />
+            {/* Sleek architectural dome shade */}
+            <path
+              d="M36 7 H48 C56 13 69 24 76 34 H8 C15 24 28 13 36 7 Z"
+              fill="#1E1E1E"
             />
-          </g>
+            {/* Warm copper inner rim */}
+            <line
+              x1="10"
+              y1="34"
+              x2="74"
+              y2="34"
+              stroke="#E2762B"
+              strokeWidth="1.5"
+            />
+            {/* Warm bulb filament glow peeking underneath */}
+            <ellipse
+              cx="42"
+              cy="36"
+              rx="10"
+              ry="4.5"
+              fill="#F7B267"
+              className="animate-loader-bulb"
+            />
+          </svg>
+        </div>
 
-          {/* Base track circle */}
-          <circle
-            cx="180"
-            cy="180"
-            r="166"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeOpacity="0.09"
-            strokeWidth="2"
-          />
+        {/* Soft Downward Warm Cone of Architectural Light */}
+        <div
+          aria-hidden="true"
+          style={{ clipPath: "polygon(43% 0%, 57% 0%, 100% 100%, 0% 100%)" }}
+          className="pointer-events-none -mt-2 w-[320px] sm:w-[440px] h-[230px] sm:h-[260px] bg-gradient-to-b from-[#F5A35C]/35 via-[#FFE4C4]/25 to-transparent blur-xl animate-loader-beam"
+        />
 
-          {/* Subtle inner architectural hairline ring */}
-          <circle
-            cx="180"
-            cy="180"
-            r="154"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeOpacity="0.07"
-            strokeWidth="0.75"
-            strokeDasharray="32 14 4 14"
-          />
-
-          {/* Animated circular progress stroke (0 -> 100%, no numbers) */}
-          <circle
-            cx="180"
-            cy="180"
-            r="166"
-            fill="none"
-            stroke="url(#harishRingGradient)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="1043"
-            strokeDashoffset="1043"
-            transform="rotate(-90 180 180)"
-            className="animate-loader-circle"
-          />
-
-          {/* Glowing spark orbiting along the progress ring tip */}
-          <g className="animate-loader-spark-orbit" filter="url(#harishSparkGlow)">
-            <circle cx="180" cy="14" r="4" fill="#FFD7AE" />
-          </g>
-        </svg>
-
-        {/* Centered Harish Logo + Shimmer Sweep */}
-        <div className="relative flex flex-col items-center px-6">
-          <div className="relative overflow-hidden px-2 py-1.5 animate-loader-logo">
+        {/* Harish Brand Logo centered right inside the warm light pool */}
+        <div className="relative z-10 -mt-[175px] sm:-mt-[195px] flex flex-col items-center">
+          <div className="relative overflow-hidden px-3 py-2 animate-loader-logo">
             <Image
               src="/harish-brand-logo.png"
               alt="Harish — Serving You With Integrity Since '89"
               width={242}
               height={68}
               priority
-              className="w-[185px] sm:w-[240px] h-auto drop-shadow-[0_10px_28px_rgba(226,118,43,0.18)]"
+              className="w-[205px] sm:w-[270px] h-auto"
             />
 
-            {/* Diagonal light shimmer sweep across logo */}
+            {/* Soft warm light reflection sweep across the emblem */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-loader-shimmer"
+              className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-transparent via-white/55 to-transparent animate-loader-shimmer"
             />
           </div>
 
-          <p className="mt-2 text-[8.5px] sm:text-[9.5px] font-medium tracking-[0.28em] uppercase text-white/55 text-center">
-            Harish Sanitation Group
-          </p>
+          {/* Minimal sleek warm copper progress hairline (no numbers) */}
+          <div className="mt-6 w-28 sm:w-36 h-[2px] rounded-full bg-[#1A1A1A]/10 overflow-hidden">
+            <div className="h-full w-full scale-x-0 rounded-full bg-[#E2762B] animate-loader-hairline" />
+          </div>
         </div>
       </div>
     </div>
