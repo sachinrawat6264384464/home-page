@@ -20,7 +20,7 @@ const DIRECTOR_PARAGRAPHS = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#FFF2E2] text-[#1F1F1F] flex flex-col overflow-x-clip">
-      {/* Editorial Header */}
+      {/* Navigation Header */}
       <header className="w-full px-5 sm:px-[7.3%] py-4 sm:py-5 flex items-center justify-between bg-[#FFF2E2]">
         <Link href="/" aria-label="Harish Home" className="inline-block">
           <Image
@@ -39,7 +39,7 @@ export default function AboutPage() {
         >
           <Link
             href="/"
-            className="text-xs sm:text-sm font-medium tracking-[0.04em] text-[#0D3E62]/80 hover:text-[#E2762B] transition-colors"
+            className="text-xs sm:text-sm font-medium tracking-[0.04em] text-[#1F1F1F]/80 hover:text-[#E2762B] transition-colors"
           >
             Home
           </Link>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               The Origin of Our Essence
             </h2>
 
-            <blockquote className="mt-6 rounded-xl bg-white/85 px-6 py-5 font-display italic text-lg sm:text-[1.35rem] leading-[1.5] text-[#0D3E62] shadow-[0_10px_28px_rgba(13,62,98,0.05)]">
+            <blockquote className="mt-6 rounded-xl bg-white/85 px-6 py-5 font-display italic text-lg sm:text-[1.35rem] leading-[1.5] text-[#1F1F1F] shadow-[0_10px_28px_rgba(31,31,31,0.05)]">
               &ldquo;True luxury lies in getting the essentials right.&rdquo;
             </blockquote>
           </ScrollReveal>
@@ -93,16 +93,16 @@ export default function AboutPage() {
       {/* Band 2: Director's Notes on Essence */}
       <section
         aria-labelledby="director-heading"
-        className="w-full bg-[#FFF8EF] px-5 sm:px-[7.3%] py-14 sm:py-20"
+        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-16 sm:py-22"
       >
-        <div className="mx-auto w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Portrait */}
+        <div className="mx-auto w-full max-w-[1240px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Portrait */}
           <ScrollReveal
             direction="left"
             className="lg:col-span-5 flex justify-center lg:justify-start"
           >
             <div className="w-full max-w-[430px]">
-              <div className="overflow-hidden rounded-2xl bg-[#7A7977] shadow-[0_20px_50px_rgba(31,31,31,0.1)]">
+              <div className="overflow-hidden rounded-2xl bg-[#7A7977] shadow-[0_18px_42px_rgba(31,31,31,0.08)]">
                 <Image
                   src="/director-harish-thakur.jpg"
                   alt="Harish Thakur, Managing Director of Harish Sanitation Group"
@@ -111,36 +111,33 @@ export default function AboutPage() {
                   className="w-full aspect-[4/5] object-cover object-top block"
                 />
               </div>
-              <div className="mt-4 rounded-xl bg-white/80 px-5 py-3.5 shadow-[0_8px_24px_rgba(13,62,98,0.05)]">
-                <p className="text-base sm:text-lg font-bold text-[#0D3E62]">
-                  Harish Thakur
+              <div className="mt-4">
+                <p className="font-extrabold uppercase tracking-[0.015em] text-base sm:text-lg text-[#1F1F1F]">
+                  HARISH THAKUR
                 </p>
-                <p className="text-xs sm:text-sm uppercase tracking-[0.12em] text-[#5A5A5A]">
+                <p className="mt-0.5 font-normal text-sm text-[#4A4A4A]">
                   Managing Director &middot; Harish Sanitation Group
                 </p>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Right Leadership Note */}
+          {/* Leadership Note */}
           <ScrollReveal direction="right" delay={120} className="lg:col-span-7">
             <h2
               id="director-heading"
-              className="font-extrabold uppercase tracking-[-0.02em] leading-[1.06] text-[1.9rem] sm:text-[2.55rem] lg:text-[3rem]"
+              className="font-extrabold uppercase tracking-[-0.02em] leading-[1.04] text-[2.15rem] min-[375px]:text-[2.45rem] sm:text-[3.1rem] lg:text-[3.4rem] text-[#E2762B]"
             >
-              <span className="text-[#0D3E62]">Director&apos;s Notes </span>
-              <span className="font-display italic font-medium lowercase text-[#E2762B] tracking-normal">
-                on{" "}
-              </span>
-              <span className="text-[#E2762B]">Essence</span>
+              DIRECTOR&apos;S NOTES
+              <br />
+              ON ESSENCE
             </h2>
 
-            <p className="mt-6 font-display italic text-lg sm:text-[1.35rem] text-[#0D3E62] leading-[1.45]">
-              &ldquo;At Harish Sanitation, we believe a home is not simply built;
-              it is felt.&rdquo;
+            <p className="mt-5 font-extrabold uppercase tracking-[0.015em] leading-snug text-[0.95rem] sm:text-[1.05rem] text-[#1F1F1F]">
+              &ldquo;A HOME IS NOT SIMPLY BUILT; IT IS FELT.&rdquo;
             </p>
 
-            <div className="mt-6 space-y-4 text-[#2B2B2B] text-[15px] sm:text-[16.5px] leading-[1.8]">
+            <div className="mt-5 space-y-5 font-normal text-[#2B2B2B] text-[15px] sm:text-[16.5px] leading-[1.72]">
               {DIRECTOR_PARAGRAPHS.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
@@ -149,23 +146,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Band 3: Partner Ecosystem & Showroom Invitation */}
+      {/* Band 3: Partner Ecosystem & Showroom Visit */}
       <section
         aria-labelledby="partners-heading"
-        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-14 sm:py-20"
+        className="w-full bg-[#FFF8EF] px-5 sm:px-[7.3%] py-16 sm:py-20"
       >
-        <div className="mx-auto w-full max-w-[1200px]">
+        <div className="mx-auto w-full max-w-[1240px]">
           <ScrollReveal direction="center">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div>
-                <h2
-                  id="partners-heading"
-                  className="font-extrabold uppercase tracking-[-0.02em] text-[1.65rem] sm:text-[2.2rem]"
-                >
-                  <span className="text-[#0D3E62]">World-Class Partners </span>
-                  <span className="text-[#E2762B]">Under One Roof</span>
-                </h2>
-              </div>
+              <h2
+                id="partners-heading"
+                className="font-extrabold uppercase tracking-[-0.02em] leading-[1.06] text-[1.85rem] sm:text-[2.4rem] lg:text-[2.65rem] text-[#E2762B]"
+              >
+                WORLD-CLASS PARTNERS UNDER ONE ROOF
+              </h2>
               <Link
                 href="/contact"
                 className="inline-flex items-center self-start md:self-auto px-5 py-2.5 rounded-[4px] bg-[#E2762B] hover:bg-[#cc6420] text-xs sm:text-sm font-semibold tracking-[0.04em] text-white transition-colors"
@@ -180,7 +174,7 @@ export default function AboutPage() {
               <Link
                 key={brand.slug}
                 href={`/brands/${brand.slug}`}
-                className="group rounded-xl bg-white px-4 py-5 flex items-center justify-center shadow-[0_8px_22px_rgba(13,62,98,0.05)] hover:shadow-[0_14px_30px_rgba(226,118,43,0.14)] transition-all duration-200 hover:-translate-y-0.5"
+                className="group rounded-xl bg-white px-4 py-5 flex items-center justify-center shadow-[0_8px_22px_rgba(31,31,31,0.05)] hover:shadow-[0_14px_30px_rgba(226,118,43,0.14)] transition-all duration-200 hover:-translate-y-0.5"
               >
                 <div className="w-full h-11 flex items-center justify-center [&>svg]:max-h-9 [&>svg]:w-auto [&>svg]:max-w-full">
                   <BrandLogo slug={brand.slug} />
@@ -189,9 +183,9 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-xl bg-white/75 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#4A4A4A] shadow-[0_8px_24px_rgba(13,62,98,0.04)]">
+          <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-[#4A4A4A]">
             <p>
-              Visit the <strong className="text-[#0D3E62]">Harish Sanitations</strong>{" "}
+              Visit the <strong className="text-[#1F1F1F]">Harish Sanitations</strong>{" "}
               showroom to experience architectural lighting and fixtures firsthand.
             </p>
             <a
