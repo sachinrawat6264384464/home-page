@@ -62,26 +62,31 @@ export default function AboutPage() {
       {/* Band 1: The Origin of Our Essence */}
       <section
         aria-labelledby="origin-heading"
-        className="w-full bg-[#FFF8EF] px-5 sm:px-[7.3%] py-14 sm:py-20"
+        className="w-full bg-[#E2762B] text-white px-5 sm:px-[7.3%] py-16 sm:py-22 md:py-26"
       >
-        <div className="mx-auto w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-          {/* Left Title & Pull-Quote */}
-          <ScrollReveal direction="left" className="lg:col-span-5">
-            <h2
+        <div className="mx-auto w-full max-w-[1240px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <ScrollReveal
+            direction="left"
+            className="lg:col-span-5 lg:sticky lg:top-24"
+          >
+            <h1
               id="origin-heading"
-              className="font-extrabold uppercase tracking-[-0.02em] leading-[1.08] text-[1.95rem] sm:text-[2.5rem] lg:text-[2.85rem] text-[#E2762B]"
+              className="font-extrabold uppercase tracking-[-0.02em] leading-[1.04] text-[2.35rem] min-[375px]:text-[2.65rem] sm:text-[3.3rem] lg:text-[3.7rem] text-white"
             >
-              The Origin of Our Essence
-            </h2>
+              THE ORIGIN
+              <br />
+              OF OUR
+              <br />
+              ESSENCE
+            </h1>
 
-            <blockquote className="mt-6 rounded-xl bg-white/85 px-6 py-5 font-display italic text-lg sm:text-[1.35rem] leading-[1.5] text-[#1F1F1F] shadow-[0_10px_28px_rgba(31,31,31,0.05)]">
-              &ldquo;True luxury lies in getting the essentials right.&rdquo;
-            </blockquote>
+            <p className="mt-6 max-w-sm font-extrabold uppercase tracking-[0.015em] leading-snug text-[0.95rem] sm:text-[1.05rem] text-[#FFE6D1]">
+              &ldquo;TRUE LUXURY LIES IN GETTING THE ESSENTIALS RIGHT.&rdquo;
+            </p>
           </ScrollReveal>
 
-          {/* Right Origin Story */}
           <ScrollReveal direction="right" delay={100} className="lg:col-span-7">
-            <div className="space-y-5 text-[#2E2E2E] text-[15px] sm:text-[17px] leading-[1.82]">
+            <div className="space-y-6 font-normal text-[#FFF2E6]/95 text-[15.5px] sm:text-[17.5px] leading-[1.78]">
               {ORIGIN_PARAGRAPHS.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
