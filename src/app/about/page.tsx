@@ -17,37 +17,6 @@ const DIRECTOR_PARAGRAPHS = [
   "Comfort and functionality remain at the heart of every plumbing and bathroom solution we deliver. As our offerings evolve toward more premium, design-led products, our craftsmanship and attention to detail remain constant. We are, and will always be, dedicated to exceptional service and the lasting relationships we build with every customer who trusts us with their space.",
 ];
 
-const ORIGIN_POINTS = [
-  {
-    index: "01",
-    label: "Since 1989",
-    title: "Built on Integrity & Trust",
-    detail:
-      "Ethical business practices, complete transparency, and an uncompromising commitment to lasting quality across every project.",
-  },
-  {
-    index: "02",
-    label: "37+ Years",
-    title: "Family-Oriented Culture",
-    detail:
-      "Long-term partnerships forged through loyalty and care with homeowners, architects, dealers, and global manufacturers.",
-  },
-  {
-    index: "03",
-    label: "Global Standards",
-    title: "Luxury & Essentials",
-    detail:
-      "World-class lighting, bathroom fixtures, and precision piping systems curated carefully from leading international brands.",
-  },
-];
-
-const MILESTONES = [
-  { value: "1989", label: "Year Established" },
-  { value: "37+", label: "Years of Legacy" },
-  { value: `${BRANDS.length}+`, label: "Global Brands" },
-  { value: "4,000+", label: "Curated Products" },
-];
-
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-[#FFF2E2] text-[#1F1F1F] flex flex-col overflow-x-clip">
@@ -90,52 +59,7 @@ export default function AboutPage() {
         </nav>
       </header>
 
-      {/* Band 1: Architectural Heritage Hero */}
-      <section
-        aria-labelledby="about-hero-heading"
-        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] pt-10 pb-14 sm:pt-14 sm:pb-16"
-      >
-        <div className="mx-auto w-full max-w-[1200px]">
-          <ScrollReveal direction="left">
-            <h1
-              id="about-hero-heading"
-              className="max-w-4xl font-extrabold uppercase tracking-[-0.025em] leading-[1.06] text-[2rem] sm:text-[3rem] lg:text-[3.75rem]"
-            >
-              <span className="text-[#0D3E62]">Thirty-Seven Years of </span>
-              <span className="font-display italic font-medium lowercase text-[#E2762B] tracking-normal">
-                curating{" "}
-              </span>
-              <span className="text-[#E2762B]">Timeless Spaces</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-[15px] sm:text-[17px] leading-[1.75] text-[#3B3B3B]">
-              From essential piping infrastructure to architectural lighting and
-              luxury bathroom fixtures, Harish Sanitations brings quiet precision,
-              integrity, and global craftsmanship into every space we touch.
-            </p>
-          </ScrollReveal>
-
-          {/* Architectural Milestone Cards (clean cards, no divider lines) */}
-          <ScrollReveal direction="center" delay={120}>
-            <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {MILESTONES.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-white/80 px-5 py-5 sm:py-6 shadow-[0_10px_28px_rgba(13,62,98,0.05)]"
-                >
-                  <p className="text-[1.75rem] sm:text-[2.25rem] font-extrabold tracking-[-0.03em] text-[#E2762B] leading-none">
-                    {item.value}
-                  </p>
-                  <p className="mt-2 text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#0D3E62]/75">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Band 2: The Origin of Our Essence (Clean Editorial Spread, No Hero Photo) */}
+      {/* Band 1: The Origin of Our Essence */}
       <section
         aria-labelledby="origin-heading"
         className="w-full bg-[#FFF8EF] px-5 sm:px-[7.3%] py-14 sm:py-20"
@@ -166,58 +90,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Band 3: Core Architectural Pillars (Framed Black Box with Left & Right Gap) */}
-      <section
-        aria-labelledby="pillars-heading"
-        className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-10 sm:py-14"
-      >
-        <div className="mx-auto w-full max-w-[1200px] rounded-2xl bg-[#141619] text-white px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-[0_24px_60px_rgba(15,18,22,0.16)]">
-          <ScrollReveal direction="left">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h2
-                  id="pillars-heading"
-                  className="font-extrabold uppercase tracking-[-0.02em] text-[1.75rem] sm:text-[2.35rem] text-[#E2762B] leading-tight"
-                >
-                  Three Pillars Since 1989
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm text-white/70 leading-relaxed">
-                Values that guide every consultation, product selection, and
-                showroom partnership.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-            {ORIGIN_POINTS.map((point, idx) => (
-              <ScrollReveal
-                key={point.index}
-                direction="center"
-                delay={idx * 90}
-                className="rounded-xl bg-white/[0.04] p-6 sm:p-7 hover:bg-white/[0.06] transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.18em] text-[#E2762B]">
-                    {point.index}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
-                    {point.label}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-lg sm:text-xl font-bold text-white">
-                  {point.title}
-                </h3>
-                <p className="mt-2.5 text-sm sm:text-[15px] text-white/70 leading-[1.75]">
-                  {point.detail}
-                </p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Band 4: Director's Notes on Essence */}
+      {/* Band 2: Director's Notes on Essence */}
       <section
         aria-labelledby="director-heading"
         className="w-full bg-[#FFF8EF] px-5 sm:px-[7.3%] py-14 sm:py-20"
@@ -276,7 +149,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Band 5: Partner Ecosystem & Showroom Invitation */}
+      {/* Band 3: Partner Ecosystem & Showroom Invitation */}
       <section
         aria-labelledby="partners-heading"
         className="w-full bg-[#FFF2E2] px-5 sm:px-[7.3%] py-14 sm:py-20"
